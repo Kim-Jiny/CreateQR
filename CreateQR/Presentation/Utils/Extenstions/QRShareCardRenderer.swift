@@ -38,57 +38,28 @@ enum QRShareCardRenderer {
             UIBezierPath(ovalIn: CGRect(x: 760, y: 1000, width: 520, height: 520)).fill()
 
             // 흰 카드 (그림자)
-            let card = CGRect(x: 90, y: 150, width: 900, height: 1000)
+            let card = CGRect(x: 90, y: 190, width: 900, height: 900)
             cg.saveGState()
             cg.setShadow(offset: CGSize(width: 0, height: 24), blur: 60, color: UIColor.black.withAlphaComponent(0.25).cgColor)
             UIColor.white.setFill()
             UIBezierPath(roundedRect: card, cornerRadius: 72).fill()
             cg.restoreGState()
 
-            // 종류 알약
-            let pillFont = UIFont.systemFont(ofSize: 38, weight: .bold)
-            let pillText = NSAttributedString(string: typeName, attributes: [.font: pillFont, .foregroundColor: UIColor.white])
-            let textSize = pillText.size()
-            let iconSize: CGFloat = typeIcon == nil ? 0 : 40
-            let gap: CGFloat = typeIcon == nil ? 0 : 14
-            let pillWidth = 36 + iconSize + gap + textSize.width + 36
-            let pill = CGRect(x: card.midX - pillWidth / 2, y: card.minY + 56, width: pillWidth, height: 80)
-            tint.setFill()
-            UIBezierPath(roundedRect: pill, cornerRadius: 40).fill()
-            var x = pill.minX + 36
-            if let icon = typeIcon?.withTintColor(.white, renderingMode: .alwaysOriginal) {
-                icon.draw(in: CGRect(x: x, y: pill.midY - iconSize / 2, width: iconSize, height: iconSize))
-                x += iconSize + gap
-            }
-            pillText.draw(at: CGPoint(x: x, y: pill.midY - textSize.height / 2))
-
-            // QR (흰 배경 위 크게)
-            let qrSide: CGFloat = 640
-            let qrRect = CGRect(x: card.midX - qrSide / 2, y: pill.maxY + 56, width: qrSide, height: qrSide)
+            // QR (흰 배경 위 크게). 종류/내용 텍스트는 표시하지 않는다.
+            let qrSide: CGFloat = 700
+            let qrRect = CGRect(x: card.midX - qrSide / 2, y: card.midY - qrSide / 2, width: qrSide, height: qrSide)
             UIColor(white: 0.96, alpha: 1).setFill()
-            UIBezierPath(roundedRect: qrRect.insetBy(dx: -28, dy: -28), cornerRadius: 40).fill()
+            UIBezierPath(roundedRect: qrRect.insetBy(dx: -40, dy: -40), cornerRadius: 48).fill()
             cg.interpolationQuality = .none
             qrImage.draw(in: qrRect)
             cg.interpolationQuality = .default
-
-            // 내용 텍스트
-            let paragraph = NSMutableParagraphStyle()
-            paragraph.alignment = .center
-            paragraph.lineBreakMode = .byTruncatingMiddle
-            let contentAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 40, weight: .semibold),
-                .foregroundColor: UIColor(white: 0.15, alpha: 1),
-                .paragraphStyle: paragraph
-            ]
-            let contentRect = CGRect(x: card.minX + 60, y: qrRect.maxY + 70, width: card.width - 120, height: 100)
-            (displayText(for: content) as NSString).draw(with: contentRect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], attributes: contentAttrs, context: nil)
 
             // 하단 앱 이름
             let appName = (Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String) ?? (Bundle.main.infoDictionary?["CFBundleName"] as? String) ?? "CreateQR"
             let footerPara = NSMutableParagraphStyle()
             footerPara.alignment = .center
             let footer = "\(appName)  ·  " + NSLocalizedString("Scan me", comment: "Share card footer")
-            (footer as NSString).draw(in: CGRect(x: 0, y: 1210, width: canvasSize.width, height: 60), withAttributes: [
+            (footer as NSString).draw(in: CGRect(x: 0, y: 1160, width: canvasSize.width, height: 60), withAttributes: [
                 .font: UIFont.systemFont(ofSize: 34, weight: .semibold),
                 .foregroundColor: UIColor.white.withAlphaComponent(0.9),
                 .paragraphStyle: footerPara

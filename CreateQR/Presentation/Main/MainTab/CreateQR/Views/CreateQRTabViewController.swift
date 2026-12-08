@@ -422,8 +422,8 @@ extension CreateQRTabViewController: QRTypeDelegate {
     
     func generateQR(url: String) {
         let qrImg = self.viewModel?.generateStyledQR(from: url, color: .black, backgroundColor: .white, logo: nil, logoStyle: .square, correctionLevel: effectiveCorrectionLevel(hasLogo: false), gradient: gradient)
-        let item = QRItem(
-            title: NSLocalizedString("Untitled", comment:"Untitled"),
+        var item = QRItem(
+            title: QRItem.suggestedTitle(for: url),
             qrImageData: qrImg?.pngData(),
             qrType: selectedCreateType,
             qrData: url,
@@ -432,6 +432,9 @@ extension CreateQRTabViewController: QRTypeDelegate {
             logo: nil,
             logoStyle: .square
         )
+        item.gradientEndColor = gradient?.end.toHex()
+        item.gradientDirectionRaw = gradient?.direction.rawValue
+        item.correctionLevelRaw = effectiveCorrectionLevel(hasLogo: false).rawValue
         
         viewModel?.createQRItem.value = item
     }
@@ -638,7 +641,10 @@ private extension CreateQRTabViewController {
             backColor: backgroundColor.toHex() ?? currentItem.backColor,
             logo: logoData,
             logoStyle: logoStyle,
-            isPinned: currentItem.isPinned
+            isPinned: currentItem.isPinned,
+            gradientEndColor: gradient?.end.toHex(),
+            gradientDirectionRaw: gradient?.direction.rawValue,
+            correctionLevelRaw: effectiveCorrectionLevel(hasLogo: logo != nil).rawValue
         )
 
         viewModel?.createQRItem.value = updatedItem

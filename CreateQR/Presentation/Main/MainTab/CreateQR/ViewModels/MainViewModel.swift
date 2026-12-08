@@ -521,7 +521,11 @@ final class DefaultMainViewModel: MainViewModel {
                 if lhs.element.isPinned != rhs.element.isPinned {
                     return lhs.element.isPinned && !rhs.element.isPinned
                 }
-                return lhs.offset < rhs.offset
+                // 최신순: 생성 시각이 큰 것 먼저, 같으면 나중에 저장된 것 먼저
+                if lhs.element.createdAt != rhs.element.createdAt {
+                    return lhs.element.createdAt > rhs.element.createdAt
+                }
+                return lhs.offset > rhs.offset
             }
             .map(\.element)
     }

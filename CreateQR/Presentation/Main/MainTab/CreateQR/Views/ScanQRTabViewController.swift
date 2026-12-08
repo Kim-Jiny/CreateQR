@@ -167,10 +167,11 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
             guard let hasPermission = hasPermission else { return }
             guard hasPermission else {
                 DispatchQueue.main.async {
-                    self?.showPermissionAlert()
+                    self?.setPermissionOverlay(visible: true)
                 }
                 return
             }
+            DispatchQueue.main.async { self?.setPermissionOverlay(visible: false) }
             self?.startScanningIfNeeded()
         }
         
@@ -193,19 +194,58 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
         viewModel?.startScanning(previewLayer: previewLayer)
     }
     
-    // 권한 요청 알림
-    private func showPermissionAlert() {
-        let alert = UIAlertController(title: NSLocalizedString("Camera Permission Required", comment:"Camera Permission Required"),
-                                      message: NSLocalizedString("Please allow camera access to scan the QR code.", comment:"Please allow camera access to scan the QR code."),
-                                      preferredStyle: .alert)
-        
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment:"Cancel"), style: .cancel))
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Go to Settings", comment:"Go to Settings"), style: .default, handler: { [weak self] _ in
-            self?.viewModel?.openAppSettings()
-        }))
-        present(alert, animated: true)
+    // 카메라 권한이 없을 때 검은 화면 대신 안내 + 설정 이동 버튼 표시
+    private lazy var permissionOverlay: UIView = {
+        let v = UIView()
+        v.backgroundColor = UIColor(white: 0.08, alpha: 1)
+        let icon = UIImageView(image: UIImage(systemName: "camera.fill",
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: 40, weight: .semibold)))
+        icon.tintColor = UIColor.white.withAlphaComponent(0.5)
+        icon.contentMode = .scaleAspectFit
+        let title = UILabel()
+        title.text = NSLocalizedString("Camera Permission Required", comment: "")
+        title.font = DS.Font.rounded(.title3, weight: .bold)
+        title.textColor = .white
+        title.textAlignment = .center
+        title.numberOfLines = 0
+        let msg = UILabel()
+        msg.text = NSLocalizedString("Please allow camera access to scan the QR code.", comment: "")
+        msg.font = DS.Font.rounded(.subheadline, weight: .regular)
+        msg.textColor = UIColor.white.withAlphaComponent(0.7)
+        msg.textAlignment = .center
+        msg.numberOfLines = 0
+        let btn = UIButton(type: .system)
+        btn.setTitle(NSLocalizedString("Go to Settings", comment: ""), for: .normal)
+        btn.applyDSStyle(.filled)
+        btn.addTarget(self, action: #selector(openSettingsTapped), for: .touchUpInside)
+        let stack = UIStackView(arrangedSubviews: [icon, title, msg, btn])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.spacing = DS.Spacing.m
+        stack.setCustomSpacing(DS.Spacing.l, after: msg)
+        v.addSubview(stack)
+        stack.snp.makeConstraints {
+            $0.center.equalToSuperview()
+            $0.leading.trailing.equalToSuperview().inset(DS.Spacing.xl)
+        }
+        btn.snp.makeConstraints { $0.height.greaterThanOrEqualTo(48); $0.width.greaterThanOrEqualTo(180) }
+        return v
+    }()
+
+    private func setPermissionOverlay(visible: Bool) {
+        if visible {
+            guard permissionOverlay.superview == nil else { return }
+            cameraView.addSubview(permissionOverlay)
+            permissionOverlay.snp.makeConstraints { $0.edges.equalToSuperview() }
+        } else {
+            permissionOverlay.removeFromSuperview()
+        }
     }
-    
+
+    @objc private func openSettingsTapped() {
+        viewModel?.openAppSettings()
+    }
+
     @IBAction func selectImageFromAlbum(_ sender: UIButton) {
         let imagePicker = UIImagePickerController()
         imagePicker.delegate = self

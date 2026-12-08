@@ -14,6 +14,7 @@ protocol QRDetailDelegate: AnyObject {
     func changeQRData(_ data: QRItem)
     func removeData(_ data: QRItem)
     func readData(_ data: QRItem)
+    func editStyle(_ data: QRItem)
 }
 
 class QRDetailView: UIView {
@@ -29,6 +30,7 @@ class QRDetailView: UIView {
     @IBOutlet weak var removeBtn: UIButton!
     @IBOutlet weak var readBtn: UIButton!
     @IBOutlet weak var backDarkView: UIView!
+    private let styleBtn = UIButton(type: .system)
     // MARK: - Initialization
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -66,6 +68,22 @@ class QRDetailView: UIView {
         removeBtn.applyDSStyle(.tinted)
         removeBtn.configuration?.baseForegroundColor = DS.Color.danger
         removeBtn.configuration?.baseBackgroundColor = DS.Color.danger.withAlphaComponent(0.12)
+
+        // 모양 수정 버튼: 두 번째 버튼 줄 아래에 한 줄 추가
+        styleBtn.setTitle(NSLocalizedString("Edit Style", comment: ""), for: .normal)
+        styleBtn.setImage(UIImage(systemName: "paintpalette"), for: .normal)
+        styleBtn.applyDSStyle(.tinted)
+        styleBtn.addTarget(self, action: #selector(styleTapped), for: .touchUpInside)
+        if let row = readBtn.superview {
+            backView.addSubview(styleBtn)
+            styleBtn.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                styleBtn.topAnchor.constraint(equalTo: row.bottomAnchor, constant: 10),
+                styleBtn.leadingAnchor.constraint(equalTo: row.leadingAnchor),
+                styleBtn.trailingAnchor.constraint(equalTo: row.trailingAnchor),
+                styleBtn.heightAnchor.constraint(equalToConstant: 40)
+            ])
+        }
 
         qrImg.layer.borderWidth = 0
         qrImg.backgroundColor = .white
@@ -119,6 +137,12 @@ class QRDetailView: UIView {
         }
     }
     
+    @objc private func styleTapped() {
+        if let data = self.data {
+            self.delegate?.editStyle(data)
+        }
+    }
+
     @IBAction func removeBtn(_ sender: Any) {
         if let data = self.data {
             self.delegate?.removeData(data)
@@ -138,7 +162,7 @@ extension QRDetailView: UITextFieldDelegate {
                 .replacingOccurrences(of: "★ ", with: "")
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             let finalizedTitle = trimmedTitle.isEmpty
-                ? NSLocalizedString("Untitled", comment: "Untitled")
+                ? QRItem.suggestedTitle(for: data.qrData)
                 : trimmedTitle
             data.title = finalizedTitle
             self.data = data

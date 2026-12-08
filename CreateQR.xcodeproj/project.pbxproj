@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		30E4AE9A2D00000000A00044 /* QRStyleEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */; };
 		30E4AE9A2D00000000A00042 /* ScanResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */; };
 		30E4AE9A2D00000000A00032 /* QRShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */; };
 		30E4AE9A2D00000000A00022 /* GradientSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */; };
@@ -146,6 +147,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRStyleEditorViewController.swift; sourceTree = "<group>"; };
 		30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResultViewController.swift; sourceTree = "<group>"; };
 		30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRShareCardRenderer.swift; sourceTree = "<group>"; };
 		30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientSettingsViewController.swift; sourceTree = "<group>"; };
@@ -635,6 +637,7 @@
 				30E4AE9A2D00000000A00011 /* CreateQRHomeViewController.swift */,
 				30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */,
 				30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */,
+				30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */,
 				30FACE0000000000000000F1 /* QRFolderListViewController.swift */,
 				30FACE0000000000000000B3 /* ScanHistoryViewController.swift */,
 				30BBAA5D2CB8FFCE00A84090 /* AppSettingTabViewController.swift */,
@@ -1023,6 +1026,7 @@
 				30E4AE9A2D00000000A00012 /* CreateQRHomeViewController.swift in Sources */,
 				30E4AE9A2D00000000A00022 /* GradientSettingsViewController.swift in Sources */,
 				30E4AE9A2D00000000A00042 /* ScanResultViewController.swift in Sources */,
+				30E4AE9A2D00000000A00044 /* QRStyleEditorViewController.swift in Sources */,
 				30FACE0000000000000000F2 /* QRFolderListViewController.swift in Sources */,
 				30FACE0000000000000000E2 /* FolderStore.swift in Sources */,
 				30FACE0000000000000000A4 /* ScanHistoryStore.swift in Sources */,

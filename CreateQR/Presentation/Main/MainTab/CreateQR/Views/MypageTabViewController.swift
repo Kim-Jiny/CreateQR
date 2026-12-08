@@ -435,6 +435,19 @@ extension MypageTabViewController: QRDetailDelegate {
         }
     }
     
+    func editStyle(_ data: QRItem) {
+        let editor = QRStyleEditorViewController(item: data)
+        editor.onSave = { [weak self] updated in
+            guard let self else { return }
+            self.viewModel?.updateQRItem(updated)
+            if let detail = self.view.subviews.first(where: { $0 is QRDetailView }) as? QRDetailView {
+                detail.fill(with: updated)
+            }
+            self.showDSToast(NSLocalizedString("Style updated", comment: ""))
+        }
+        present(editor, animated: true)
+    }
+
     func readData(_ data: QRItem) {
         qrDataAlert(data.qrData)
     }
