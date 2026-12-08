@@ -72,6 +72,40 @@ final class ScanResultViewController: UIViewController {
         return .text
     }()
 
+    /// Wi-Fi QR은 "WIFI:T:WPA;S:이름;P:비번;;" 형태라 읽기 쉽게 풀어서 보여준다.
+    private var wifiFields: (name: String, security: String, password: String)? {
+        guard case .wifi = kind else { return nil }
+        var name = "", security = "", password = ""
+        let body = String(content.dropFirst(5))
+        var current = "", parts: [String] = [], escaped = false
+        for ch in body {
+            if escaped { current.append(ch); escaped = false }
+            else if ch == "\\" { escaped = true }
+            else if ch == ";" { parts.append(current); current = "" }
+            else { current.append(ch) }
+        }
+        for part in parts {
+            if part.hasPrefix("S:") { name = String(part.dropFirst(2)) }
+            else if part.hasPrefix("T:") { security = String(part.dropFirst(2)) }
+            else if part.hasPrefix("P:") { password = String(part.dropFirst(2)) }
+        }
+        return (name, security, password)
+    }
+
+    private var displayText: String {
+        guard let w = wifiFields else { return content }
+        var lines = [NSLocalizedString("Network", comment: "") + ": " + w.name]
+        if !w.security.isEmpty { lines.append(NSLocalizedString("Security", comment: "") + ": " + w.security) }
+        if !w.password.isEmpty { lines.append(NSLocalizedString("Password", comment: "") + ": " + w.password) }
+        return lines.joined(separator: "\n")
+    }
+
+    /// 복사 버튼이 복사할 값. Wi-Fi는 비밀번호, 나머지는 원문.
+    private var copyText: String {
+        if let w = wifiFields, !w.password.isEmpty { return w.password }
+        return content
+    }
+
     init(content: String) {
         self.content = content
         super.init(nibName: nil, bundle: nil)
@@ -111,7 +145,7 @@ final class ScanResultViewController: UIViewController {
         card.layer.cornerRadius = DS.Radius.l
         card.layer.cornerCurve = .continuous
         let text = UITextView()
-        text.text = content
+        text.text = displayText
         text.isEditable = false
         text.backgroundColor = .clear
         text.font = DS.Font.rounded(.body)
@@ -134,7 +168,7 @@ final class ScanResultViewController: UIViewController {
         let copy = makeButton(NSLocalizedString("Copy", comment: ""), symbol: "doc.on.doc", style: .tinted)
         copy.addAction(UIAction { [weak self] _ in
             guard let self else { return }
-            UIPasteboard.general.string = self.content
+            UIPasteboard.general.string = self.copyText
             self.showDSToast(NSLocalizedString("Copied", comment: ""), symbol: "doc.on.doc.fill")
         }, for: .touchUpInside)
         let save = makeButton(NSLocalizedString("Save", comment: ""), symbol: "heart", style: .tinted)
@@ -154,6 +188,7 @@ final class ScanResultViewController: UIViewController {
 
         let row = UIStackView(arrangedSubviews: showsSave ? [copy, save, share] : [copy, share])
         row.distribution = .fillEqually
+        if traitCollection.preferredContentSizeCategory.isAccessibilityCategory { row.axis = .vertical }
         row.spacing = DS.Spacing.s
 
         let stack = UIStackView(arrangedSubviews: [header, card] + (primary.map { [$0] } ?? []) + [row])
@@ -183,6 +218,7 @@ final class ScanResultViewController: UIViewController {
         b.setTitle(title, for: .normal)
         b.setImage(UIImage(systemName: symbol), for: .normal)
         b.applyDSStyle(style)
+        b.configuration?.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)
         b.snp.makeConstraints { $0.height.greaterThanOrEqualTo(48) }
         return b
     }

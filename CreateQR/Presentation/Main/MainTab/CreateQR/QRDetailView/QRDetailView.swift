@@ -73,6 +73,12 @@ class QRDetailView: UIView {
         qrImg.layer.cornerCurve = .continuous
         qrImg.clipsToBounds = true
 
+        titleTextView.borderStyle = .none
+        titleTextView.backgroundColor = DS.Color.background
+        titleTextView.layer.cornerRadius = DS.Radius.s
+        titleTextView.layer.cornerCurve = .continuous
+        titleTextView.textAlignment = .center
+        titleTextView.clearButtonMode = .whileEditing
         titleTextView.font = DS.Font.headline
         titleTextView.textColor = DS.Color.textPrimary
         timeLB.font = DS.Font.rounded(.footnote)

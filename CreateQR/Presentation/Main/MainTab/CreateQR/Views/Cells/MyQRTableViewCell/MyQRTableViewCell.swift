@@ -50,40 +50,23 @@ class MyQRTableViewCell: UITableViewCell {
         qrImg.layer.cornerCurve = .continuous
         qrImg.clipsToBounds = true
         self.titleLB.text = item.isPinned ? "★ \(item.title)" : item.title
-        applyTypeBadge(item.qrType)
         self.timeLB.text = TimestampProvider().getFormattedDate(item.createdAt)
         let originText = item.qrType == .other ? NSLocalizedString("Saved by Scan", comment: "Saved by Scan") : NSLocalizedString("App Created", comment: "App Created")
-        self.subtitleLB.text = item.isPinned ? "\(NSLocalizedString("Pinned", comment: "Pinned")) • \(originText)" : originText
+        let plain = item.isPinned ? "\(NSLocalizedString("Pinned", comment: "Pinned")) • \(originText)" : originText
+        if item.qrType == .other {
+            self.subtitleLB.text = plain
+        } else {
+            // 종류를 색 글자로 앞에 붙인다(예: "Wi-Fi · 앱에서 생성됨")
+            let text = NSMutableAttributedString(string: item.qrType.badgeName, attributes: [.foregroundColor: item.qrType.dsTint, .font: DS.Font.rounded(.footnote, weight: .bold)])
+            text.append(NSAttributedString(string: " · " + plain, attributes: [.foregroundColor: DS.Color.textSecondary, .font: DS.Font.rounded(.footnote)]))
+            self.subtitleLB.attributedText = text
+        }
         if let imgdata = item.qrImageData, let img = UIImage(data: imgdata) {
             self.qrImg.image = img
         }else {
             self.qrImg.image = UIImage(systemName: "exclamationmark.octagon.fill")
         }
         
-    }
-
-    private let typeBadge = UILabel()
-
-    /// 제목 위에 종류(URL, Wifi …)를 색 알약으로 보여준다.
-    private func applyTypeBadge(_ type: CreateType) {
-        if typeBadge.superview == nil {
-            typeBadge.font = DS.Font.rounded(.caption2, weight: .bold)
-            typeBadge.textAlignment = .center
-            typeBadge.layer.cornerRadius = 9
-            typeBadge.layer.cornerCurve = .continuous
-            typeBadge.clipsToBounds = true
-            backView.addSubview(typeBadge)
-            typeBadge.snp.makeConstraints {
-                $0.trailing.equalToSuperview().inset(12)
-                $0.top.equalToSuperview().inset(10)
-                $0.height.equalTo(18)
-            }
-        }
-        let tint = type.dsTint
-        typeBadge.textColor = tint
-        typeBadge.backgroundColor = tint.withAlphaComponent(0.14)
-        typeBadge.text = "  " + type.badgeName + "  "
-        typeBadge.isHidden = type == .other
     }
 }
 

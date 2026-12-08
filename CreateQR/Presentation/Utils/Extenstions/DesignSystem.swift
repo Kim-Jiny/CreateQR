@@ -55,10 +55,11 @@ enum DS {
     // MARK: - Typography (SF Rounded + Dynamic Type)
     enum Font {
         static func rounded(_ style: UIFont.TextStyle, weight: UIFont.Weight = .regular) -> UIFont {
-            let base = UIFont.preferredFont(forTextStyle: style)
+            // 기준(large) 크기에서 시작해 한 번만 키운다. 고정 크기 레이아웃이 깨지지 않도록 1.3배까지만 커진다.
+            let base = UIFont.preferredFont(forTextStyle: style, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
             var descriptor = UIFont.systemFont(ofSize: base.pointSize, weight: weight).fontDescriptor
             if let r = descriptor.withDesign(.rounded) { descriptor = r }
-            return UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(descriptor: descriptor, size: base.pointSize))
+            return UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(descriptor: descriptor, size: base.pointSize), maximumPointSize: base.pointSize * 1.3)
         }
 
         static var largeTitle: UIFont { rounded(.largeTitle, weight: .bold) }
@@ -282,7 +283,7 @@ extension UIViewController {
 
         let pill = UIView()
         pill.accessibilityIdentifier = "ds.toast"
-        pill.backgroundColor = UIColor.black.withAlphaComponent(0.82)
+        pill.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.26, alpha: 0.96) : UIColor.black.withAlphaComponent(0.82) }
         pill.layer.cornerRadius = 22
         pill.layer.cornerCurve = .continuous
         let icon = UIImageView(image: UIImage(systemName: symbol))
@@ -459,7 +460,8 @@ extension CreateType {
         case .calendar: return UIColor(hex: "EC4899") ?? .systemPink
         case .instagram: return UIColor(hex: "D946A8") ?? .systemPink
         case .youtube: return UIColor(hex: "E11D2E") ?? .systemRed
-        case .tiktok: return UIColor(hex: "1F2937") ?? .darkGray
+        case .tiktok:
+            return UIColor { $0.userInterfaceStyle == .dark ? (UIColor(hex: "6B7280") ?? .gray) : (UIColor(hex: "1F2937") ?? .darkGray) }
         case .card, .menu: return UIColor(hex: "64748B") ?? .systemGray
         }
     }
