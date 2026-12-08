@@ -52,33 +52,32 @@ class QRDetailView: UIView {
         loadedView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         addSubview(loadedView)
         
-        backView.layer.cornerRadius = 20
-        backView.backgroundColor = .speedMain4
-        
+        backView.layer.cornerRadius = DS.Radius.xl
+        backView.layer.cornerCurve = .continuous
+        backView.backgroundColor = DS.Color.surface
+
         saveBtn.setTitle(NSLocalizedString("Save", comment:"Save"), for: .normal)
-        saveBtn.layer.cornerRadius = 10
-        saveBtn.layer.borderWidth = 2
-        saveBtn.layer.borderColor = UIColor.speedMain2.cgColor
-        
+        saveBtn.applyDSStyle(.tinted)
         shareBtn.setTitle(NSLocalizedString("Share", comment:"Share"), for: .normal)
-        shareBtn.layer.cornerRadius = 10
-        shareBtn.layer.borderWidth = 2
-        shareBtn.layer.borderColor = UIColor.speedMain2.cgColor
-        
+        shareBtn.applyDSStyle(.tinted)
         readBtn.setTitle(NSLocalizedString("Read QR", comment:"Read QR"), for: .normal)
-        readBtn.layer.cornerRadius = 10
-        readBtn.layer.borderWidth = 2
-        readBtn.layer.borderColor = UIColor.speedMain2.cgColor
-        
+        readBtn.applyDSStyle(.filled)
         removeBtn.setTitle(NSLocalizedString("Remove", comment:"Remove"), for: .normal)
-        removeBtn.layer.cornerRadius = 10
-        removeBtn.layer.borderWidth = 2
-        removeBtn.layer.borderColor = UIColor.speedMain2.cgColor
-        
-        qrImg.layer.borderWidth = 5
-        qrImg.layer.borderColor = UIColor.speedMain3.cgColor
-        
-        
+        removeBtn.applyDSStyle(.tinted)
+        removeBtn.configuration?.baseForegroundColor = DS.Color.danger
+        removeBtn.configuration?.baseBackgroundColor = DS.Color.danger.withAlphaComponent(0.12)
+
+        qrImg.layer.borderWidth = 0
+        qrImg.backgroundColor = .white
+        qrImg.layer.cornerRadius = DS.Radius.m
+        qrImg.layer.cornerCurve = .continuous
+        qrImg.clipsToBounds = true
+
+        titleTextView.font = DS.Font.headline
+        titleTextView.textColor = DS.Color.textPrimary
+        timeLB.font = DS.Font.rounded(.footnote)
+        timeLB.textColor = DS.Color.textSecondary
+
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(backDarkViewTapped))
         backDarkView.isUserInteractionEnabled = true // 터치 이벤트를 받을 수 있게 설정
         backDarkView.addGestureRecognizer(tapGesture)

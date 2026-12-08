@@ -31,7 +31,15 @@ extension QRPreviewDisplayable {
     func displayGeneratedQR(_ image: UIImage) {
         qrPreviewImageView.image = image
         qrPreviewStackView.isHidden = false
+        // 생성 전 안내 플레이스홀더 숨김
+        (qrPreviewStackView.superview as? UIStackView)?
+            .arrangedSubviews.first { $0.tag == DSFormLayout.placeholderTag }?.isHidden = true
     }
+}
+
+enum DSFormLayout {
+    static let placeholderTag = 9001
+    static let styledID = "ds.styled"
 }
 
 protocol QRActionHandling: QRPreviewDisplayable where Self: CreateQRTypeView {
@@ -55,15 +63,90 @@ extension QRActionHandling {
 
         for (button, title) in buttonConfigs {
             button?.setTitle(title, for: .normal)
-            button?.layer.cornerRadius = 10
-            button?.layer.borderWidth = 2
-            button?.layer.borderColor = UIColor.speedMain4.cgColor
+        }
+    }
+
+    /// XIB의 2x2 텍스트 버튼을 한 줄 아이콘 액션 바로 재구성하고, 생성 전 안내 플레이스홀더를 추가한다.
+    func restructureForForm() {
+        guard let outer = qrPreviewStackView as? UIStackView,
+              let rowStack = saveActionButton?.superview as? UIStackView,
+              let rowContainer = rowStack.superview, rowContainer.superview === outer,
+              let colorBtn = colorActionButton, let logoBtn = logoActionButton,
+              let saveBtn = saveActionButton, let shareBtn = shareActionButton
+        else { return }
+
+        // 기존 두 줄(컨테이너)을 숨기고 버튼을 새 액션 바로 이동
+        let oldContainers = outer.arrangedSubviews.filter { view in
+            view.subviews.contains { $0 is UIStackView }
+        }
+        let bar = UIStackView()
+        bar.axis = .horizontal
+        bar.distribution = .fillEqually
+        bar.spacing = DS.Spacing.m
+
+        let specs: [(UIButton, String, DS.ButtonKind)] = [
+            (colorBtn, "paintpalette.fill", .tinted),
+            (logoBtn, "photo.badge.plus", .tinted),
+            (saveBtn, "arrow.down.to.line", .filled),
+            (shareBtn, "square.and.arrow.up", .filled)
+        ]
+        for (button, symbol, kind) in specs {
+            button.removeFromSuperview()
+            button.constraints.filter { $0.firstAttribute == .height || $0.firstAttribute == .width }.forEach { $0.isActive = false }
+            button.applyDSStyle(kind)
+            button.accessibilityIdentifier = DSFormLayout.styledID
+            button.configuration?.image = UIImage(systemName: symbol)
+            button.configuration?.imagePlacement = .top
+            button.configuration?.imagePadding = DS.Spacing.s
+            button.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 4, bottom: 12, trailing: 4)
+            button.configuration?.titleLineBreakMode = .byTruncatingTail
+            button.configuration?.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold)
+            bar.addArrangedSubview(button)
+            button.snp.makeConstraints { $0.height.equalTo(76) }
+        }
+        oldContainers.forEach { $0.isHidden = true }
+
+        let barContainer = UIView()
+        barContainer.addSubview(bar)
+        bar.snp.makeConstraints {
+            $0.top.equalToSuperview().offset(DS.Spacing.l)
+            $0.bottom.equalToSuperview().inset(DS.Spacing.l)
+            $0.leading.trailing.equalToSuperview().inset(DS.Spacing.xl - 4)
+        }
+        outer.addArrangedSubview(barContainer)
+
+        // 생성 전 플레이스홀더
+        if let parent = outer.superview as? UIStackView, let index = parent.arrangedSubviews.firstIndex(of: outer) {
+            let placeholder = UIView()
+            placeholder.tag = DSFormLayout.placeholderTag
+            let icon = UIImageView(image: UIImage(systemName: "qrcode"))
+            icon.tintColor = DS.Color.brand.withAlphaComponent(0.35)
+            icon.contentMode = .scaleAspectFit
+            icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 72, weight: .light)
+            let label = UILabel()
+            label.text = NSLocalizedString("Your QR code will appear here", comment: "")
+            label.font = DS.Font.rounded(.callout, weight: .medium)
+            label.textColor = DS.Color.textSecondary
+            label.textAlignment = .center
+            label.numberOfLines = 0
+            let box = UIStackView(arrangedSubviews: [icon, label])
+            box.axis = .vertical
+            box.alignment = .center
+            box.spacing = DS.Spacing.m
+            placeholder.addSubview(box)
+            box.snp.makeConstraints {
+                $0.top.equalToSuperview().offset(DS.Spacing.xxl + DS.Spacing.l)
+                $0.bottom.equalToSuperview().inset(DS.Spacing.xxl)
+                $0.leading.trailing.equalToSuperview().inset(DS.Spacing.xl)
+            }
+            parent.insertArrangedSubview(placeholder, at: index)
+            placeholder.isHidden = !outer.isHidden
         }
     }
 
     func configureSaveIndicator() {
         let indicator = UIActivityIndicatorView(style: .medium)
-        indicator.color = .white
+        indicator.color = DS.Color.brand
         indicator.translatesAutoresizingMaskIntoConstraints = false
         saveActionButton.addSubview(indicator)
         indicator.snp.makeConstraints {
@@ -167,6 +250,10 @@ class CreateQRTypeView: UIView {
         loadedView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         addSubview(loadedView)
         setupUI()
+        loadedView.backgroundColor = .clear
+        // 버튼은 재구성 단계에서 스타일링하므로, 테마 적용 전에 먼저 이동시킨다.
+        (self as? QRActionHandling)?.restructureForForm()
+        loadedView.applyDSTheme()
     }
     
     func trimmedText(from textField: UITextField?) -> String? {

@@ -90,9 +90,9 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstItem="2Fr-fA-WwL" firstAttribute="leading" secondItem="0aZ-Xu-QR7" secondAttribute="leading" constant="30" id="0uR-zu-mHM"/>
+                                                <constraint firstItem="2Fr-fA-WwL" firstAttribute="leading" secondItem="0aZ-Xu-QR7" secondAttribute="leading" constant="20" id="0uR-zu-mHM"/>
                                                 <constraint firstItem="2Fr-fA-WwL" firstAttribute="top" secondItem="0aZ-Xu-QR7" secondAttribute="top" id="1C1-Cv-vXH"/>
-                                                <constraint firstAttribute="trailing" secondItem="2Fr-fA-WwL" secondAttribute="trailing" constant="30" id="FCE-Rf-7zK"/>
+                                                <constraint firstAttribute="trailing" secondItem="2Fr-fA-WwL" secondAttribute="trailing" constant="20" id="FCE-Rf-7zK"/>
                                                 <constraint firstAttribute="bottom" secondItem="2Fr-fA-WwL" secondAttribute="bottom" constant="5" id="rth-i2-B32"/>
                                             </constraints>
                                         </view>
@@ -129,10 +129,10 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstItem="6wT-1J-BzE" firstAttribute="leading" secondItem="oYd-YX-YPh" secondAttribute="leading" constant="30" id="Eet-TH-NFy"/>
+                                                <constraint firstItem="6wT-1J-BzE" firstAttribute="leading" secondItem="oYd-YX-YPh" secondAttribute="leading" constant="20" id="Eet-TH-NFy"/>
                                                 <constraint firstItem="6wT-1J-BzE" firstAttribute="top" secondItem="oYd-YX-YPh" secondAttribute="top" id="POh-vW-WAT"/>
                                                 <constraint firstAttribute="bottom" secondItem="6wT-1J-BzE" secondAttribute="bottom" id="lCu-nk-Zhh"/>
-                                                <constraint firstAttribute="trailing" secondItem="6wT-1J-BzE" secondAttribute="trailing" constant="30" id="xpR-7e-8TW"/>
+                                                <constraint firstAttribute="trailing" secondItem="6wT-1J-BzE" secondAttribute="trailing" constant="20" id="xpR-7e-8TW"/>
                                             </constraints>
                                         </view>
                                     </subviews>
@@ -163,8 +163,8 @@
                                         <constraint firstItem="lyx-V4-D2B" firstAttribute="leading" secondItem="Nvl-Cu-VHr" secondAttribute="leading" id="8fy-5P-mza"/>
                                         <constraint firstItem="lyx-V4-D2B" firstAttribute="trailing" secondItem="Nvl-Cu-VHr" secondAttribute="trailing" id="IaL-fC-okK"/>
                                         <constraint firstAttribute="bottom" secondItem="lyx-V4-D2B" secondAttribute="bottom" constant="12" id="V48-hv-Ml0"/>
-                                        <constraint firstAttribute="trailing" secondItem="Nvl-Cu-VHr" secondAttribute="trailing" constant="40" id="dbm-a6-eZ5"/>
-                                        <constraint firstItem="Nvl-Cu-VHr" firstAttribute="leading" secondItem="U8M-Gs-thf" secondAttribute="leading" constant="40" id="iRu-yr-xDl"/>
+                                        <constraint firstAttribute="trailing" secondItem="Nvl-Cu-VHr" secondAttribute="trailing" constant="20" id="dbm-a6-eZ5"/>
+                                        <constraint firstItem="Nvl-Cu-VHr" firstAttribute="leading" secondItem="U8M-Gs-thf" secondAttribute="leading" constant="20" id="iRu-yr-xDl"/>
                                         <constraint firstItem="Nvl-Cu-VHr" firstAttribute="top" secondItem="U8M-Gs-thf" secondAttribute="top" constant="40" id="kAd-gc-WCW"/>
                                     </constraints>
                                 </view>
@@ -186,9 +186,9 @@
                                     </subviews>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
-                                        <constraint firstItem="Bus-Ue-Oo8" firstAttribute="leading" secondItem="yIK-hK-c5e" secondAttribute="leading" constant="40" id="7fz-Cn-ROs"/>
+                                        <constraint firstItem="Bus-Ue-Oo8" firstAttribute="leading" secondItem="yIK-hK-c5e" secondAttribute="leading" constant="20" id="7fz-Cn-ROs"/>
                                         <constraint firstItem="Bus-Ue-Oo8" firstAttribute="top" secondItem="yIK-hK-c5e" secondAttribute="top" constant="24" id="d1E-91-PAU"/>
-                                        <constraint firstAttribute="trailing" secondItem="Bus-Ue-Oo8" secondAttribute="trailing" constant="40" id="lbT-Sv-55I"/>
+                                        <constraint firstAttribute="trailing" secondItem="Bus-Ue-Oo8" secondAttribute="trailing" constant="20" id="lbT-Sv-55I"/>
                                         <constraint firstAttribute="bottom" secondItem="Bus-Ue-Oo8" secondAttribute="bottom" constant="40" id="wqh-ii-dJr"/>
                                     </constraints>
                                 </view>

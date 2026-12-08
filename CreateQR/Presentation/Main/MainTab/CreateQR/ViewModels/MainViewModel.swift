@@ -19,6 +19,18 @@ enum QRCorrectionLevel: String {
     case high = "H"      // ~30%
 }
 
+/// 그라데이션 진행 방향
+enum QRGradientDirection: Int, CaseIterable {
+    case leftToRight, topToBottom, diagonalDown, diagonalUp, radial
+}
+
+/// QR 점에 입히는 그라데이션 설정 (시작 색 → 끝 색, 방향)
+struct QRGradient: Equatable {
+    var start: UIColor
+    var end: UIColor
+    var direction: QRGradientDirection = .diagonalDown
+}
+
 protocol QRCodeImageGenerating {
     func generate(
         from string: String,
@@ -35,7 +47,7 @@ protocol QRCodeImageGenerating {
         logo: UIImage?,
         logoStyle: LogoStyle,
         correctionLevel: QRCorrectionLevel,
-        gradientEndColor: UIColor?
+        gradient: QRGradient?
     ) -> UIImage?
 }
 
@@ -68,7 +80,7 @@ struct QRCodeImageGenerator: QRCodeImageGenerating {
         logo: UIImage?,
         logoStyle: LogoStyle,
         correctionLevel: QRCorrectionLevel,
-        gradientEndColor: UIColor? = nil
+        gradient: QRGradient? = nil
     ) -> UIImage? {
         let qrFilter = CIFilter.qrCodeGenerator()
         qrFilter.message = Data(string.utf8)
@@ -79,7 +91,7 @@ struct QRCodeImageGenerator: QRCodeImageGenerating {
         }
 
         let coloredQRImage: CIImage
-        if let gradientEndColor {
+        if let gradient {
             // Gradient foreground: build a module mask, then blend a diagonal gradient
             // over the background color using the mask.
             let maskFilter = CIFilter.falseColor()
@@ -89,12 +101,35 @@ struct QRCodeImageGenerator: QRCodeImageGenerating {
             guard let maskImage = maskFilter.outputImage else { return nil }
             let extent = maskImage.extent
 
-            let gradientFilter = CIFilter.linearGradient()
-            gradientFilter.point0 = CGPoint(x: extent.minX, y: extent.maxY)
-            gradientFilter.point1 = CGPoint(x: extent.maxX, y: extent.minY)
-            gradientFilter.color0 = CIColor(color: color)
-            gradientFilter.color1 = CIColor(color: gradientEndColor)
-            guard let gradientImage = gradientFilter.outputImage?.cropped(to: extent) else { return nil }
+            let startColor = CIColor(color: gradient.start)
+            let endColor = CIColor(color: gradient.end)
+            let gradientOutput: CIImage?
+            if gradient.direction == .radial {
+                let f = CIFilter.radialGradient()
+                f.center = CGPoint(x: extent.midX, y: extent.midY)
+                f.radius0 = 0
+                f.radius1 = Float(hypot(extent.width, extent.height) / 2)
+                f.color0 = startColor
+                f.color1 = endColor
+                gradientOutput = f.outputImage
+            } else {
+                let f = CIFilter.linearGradient()
+                // CoreImage 좌표계는 좌하단이 원점
+                switch gradient.direction {
+                case .leftToRight:
+                    f.point0 = CGPoint(x: extent.minX, y: extent.midY); f.point1 = CGPoint(x: extent.maxX, y: extent.midY)
+                case .topToBottom:
+                    f.point0 = CGPoint(x: extent.midX, y: extent.maxY); f.point1 = CGPoint(x: extent.midX, y: extent.minY)
+                case .diagonalDown:
+                    f.point0 = CGPoint(x: extent.minX, y: extent.maxY); f.point1 = CGPoint(x: extent.maxX, y: extent.minY)
+                default:
+                    f.point0 = CGPoint(x: extent.minX, y: extent.minY); f.point1 = CGPoint(x: extent.maxX, y: extent.maxY)
+                }
+                f.color0 = startColor
+                f.color1 = endColor
+                gradientOutput = f.outputImage
+            }
+            guard let gradientImage = gradientOutput?.cropped(to: extent) else { return nil }
 
             let bgImage = CIImage(color: CIColor(color: backgroundColor)).cropped(to: extent)
 
@@ -184,7 +219,7 @@ protocol MainViewModelInput {
     func togglePinned(_ item: QRItem)
     func loadLatestVersion(completion: @escaping (String?) -> Void)
     func generateQR(from string: String, color: UIColor, backgroundColor: UIColor, logo: UIImage?, logoStyle: LogoStyle) -> UIImage?
-    func generateStyledQR(from string: String, color: UIColor, backgroundColor: UIColor, logo: UIImage?, logoStyle: LogoStyle, correctionLevel: QRCorrectionLevel, gradientEndColor: UIColor?) -> UIImage?
+    func generateStyledQR(from string: String, color: UIColor, backgroundColor: UIColor, logo: UIImage?, logoStyle: LogoStyle, correctionLevel: QRCorrectionLevel, gradient: QRGradient?) -> UIImage?
     // 폴더 정리
     func loadFolders()
     func addFolder(_ name: String)
@@ -468,7 +503,7 @@ final class DefaultMainViewModel: MainViewModel {
         )
     }
 
-    func generateStyledQR(from string: String, color: UIColor, backgroundColor: UIColor, logo: UIImage?, logoStyle: LogoStyle, correctionLevel: QRCorrectionLevel, gradientEndColor: UIColor?) -> UIImage? {
+    func generateStyledQR(from string: String, color: UIColor, backgroundColor: UIColor, logo: UIImage?, logoStyle: LogoStyle, correctionLevel: QRCorrectionLevel, gradient: QRGradient?) -> UIImage? {
         qrCodeImageGenerator.generate(
             from: string,
             color: color,
@@ -476,7 +511,7 @@ final class DefaultMainViewModel: MainViewModel {
             logo: logo,
             logoStyle: logoStyle,
             correctionLevel: correctionLevel,
-            gradientEndColor: gradientEndColor
+            gradient: gradient
         )
     }
 

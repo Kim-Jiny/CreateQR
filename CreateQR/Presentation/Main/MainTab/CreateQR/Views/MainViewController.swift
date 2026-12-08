@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import SnapKit
 
 class MainViewController: UITabBarController, StoryboardInstantiable {
     
@@ -30,31 +31,53 @@ class MainViewController: UITabBarController, StoryboardInstantiable {
         self.viewModel.viewDidLoad()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // 탭 루트 화면은 각자 큰 타이틀 헤더를 가진다. 푸시된 화면에서 돌아오면 다시 숨김.
+        navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+
     // MARK: - Private
 
+    private let dsTabBar = DSTabBarView(items: [
+        .init(title: NSLocalizedString("Create QR", comment: "Create QR"), symbol: "plus.square", selectedSymbol: "plus.square.fill"),
+        .init(title: NSLocalizedString("QR Scan", comment: "QR Scan"), symbol: "qrcode.viewfinder", selectedSymbol: "qrcode.viewfinder"),
+        .init(title: NSLocalizedString("My QR", comment: "My QR"), symbol: "star.square.on.square", selectedSymbol: "star.square.on.square.fill"),
+        .init(title: NSLocalizedString("Settings", comment: "Settings"), symbol: "gearshape", selectedSymbol: "gearshape.fill")
+    ])
+
     private func setupViews() {
-        // 각 ViewController를 xib에서 불러오기
-        let firstVC = CreateQRTabViewController.instantiateViewController(from: UIStoryboard(name: "MainViewController", bundle: nil))
-        firstVC.tabBarItem = UITabBarItem(title: NSLocalizedString("Create QR", comment: "Create QR"), image: UIImage(systemName: "plus.square"), tag: 0)
-        firstVC.viewModel = viewModel
-        
-        let secondVC = ScanQRTabViewController.instantiateViewController(from: UIStoryboard(name: "MainViewController", bundle: nil))
-        secondVC.tabBarItem = UITabBarItem(title: NSLocalizedString("QR Scan", comment: "QR Scan"), image: UIImage(systemName: "qrcode.viewfinder"), tag: 1)
-        secondVC.viewModel = viewModel
-        
-        let thirdVC = QRFolderListViewController()
-        thirdVC.tabBarItem = UITabBarItem(title: NSLocalizedString("My QR", comment: "My QR"), image: UIImage(systemName: "star.square.on.square"), tag: 2)
-        thirdVC.viewModel = viewModel
-        
-        let fourthVC = AppSettingTabViewController.instantiateViewController(from: UIStoryboard(name: "MainViewController", bundle: nil))
-        fourthVC.tabBarItem = UITabBarItem(title: NSLocalizedString("Settings", comment: "Settings"), image: UIImage(systemName: "gearshape"), tag: 3)
-        fourthVC.viewModel = viewModel
-        
-        // 뷰 컨트롤러들을 탭 바에 추가
-        self.viewControllers = [firstVC, secondVC, fourthVC, thirdVC]
-        self.tabBar.tintColor = .speedMain0
-        self.tabBar.backgroundColor = .speedMain3
-        
+        let storyboard = UIStoryboard(name: "MainViewController", bundle: nil)
+
+        // 탭 순서: 생성 → 스캔 → 내 QR → 설정
+        let createVC = CreateQRHomeViewController()
+        createVC.viewModel = viewModel
+
+        let scanVC = ScanQRTabViewController.instantiateViewController(from: storyboard)
+        scanVC.viewModel = viewModel
+
+        let myQRVC = QRFolderListViewController()
+        myQRVC.viewModel = viewModel
+
+        let settingsVC = AppSettingTabViewController.instantiateViewController(from: storyboard)
+        settingsVC.viewModel = viewModel
+
+        let controllers: [UIViewController] = [createVC, scanVC, myQRVC, settingsVC]
+        self.viewControllers = controllers
+
+        // 시스템 탭바 대신 하단에 붙는 커스텀 탭바 사용
+        tabBar.isHidden = true
+        controllers.forEach { $0.additionalSafeAreaInsets.bottom = DSTabBarView.contentHeight }
+        view.addSubview(dsTabBar)
+        dsTabBar.snp.makeConstraints { $0.leading.trailing.bottom.equalToSuperview() }
+        dsTabBar.onSelect = { [weak self] index in
+            guard let self else { return }
+            self.selectedIndex = index
+            self.dsTabBar.setSelected(index)
+        }
+
+        dsTabBar.setSelected(selectedIndex)
+
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         tapGesture.cancelsTouchesInView = false
         view.addGestureRecognizer(tapGesture)
@@ -68,7 +91,6 @@ class MainViewController: UITabBarController, StoryboardInstantiable {
     }
 
     private func setupBehaviours() {
-        addBehaviors([BackButtonEmptyTitleNavigationBarBehavior(),
-                      BlackStyleNavigationBarBehavior()])
+        addBehaviors([BackButtonEmptyTitleNavigationBarBehavior()])
     }
 }

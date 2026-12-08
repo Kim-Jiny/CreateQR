@@ -63,8 +63,8 @@
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="50" id="3mP-GP-wuN"/>
-                                        <constraint firstAttribute="trailing" secondItem="eg8-uS-a8E" secondAttribute="trailing" constant="40" id="48U-k9-6Yc"/>
-                                        <constraint firstItem="ocO-3x-lg7" firstAttribute="leading" secondItem="Ji7-Nq-OiA" secondAttribute="leading" constant="40" id="5EK-bD-jlx"/>
+                                        <constraint firstAttribute="trailing" secondItem="eg8-uS-a8E" secondAttribute="trailing" constant="20" id="48U-k9-6Yc"/>
+                                        <constraint firstItem="ocO-3x-lg7" firstAttribute="leading" secondItem="Ji7-Nq-OiA" secondAttribute="leading" constant="20" id="5EK-bD-jlx"/>
                                         <constraint firstItem="eg8-uS-a8E" firstAttribute="leading" secondItem="ocO-3x-lg7" secondAttribute="trailing" constant="10" id="9gS-wn-VCS"/>
                                         <constraint firstItem="ocO-3x-lg7" firstAttribute="centerY" secondItem="Ji7-Nq-OiA" secondAttribute="centerY" id="bKM-Ik-Wqq"/>
                                         <constraint firstItem="eg8-uS-a8E" firstAttribute="centerY" secondItem="Ji7-Nq-OiA" secondAttribute="centerY" id="gWZ-LE-pY0"/>
@@ -127,8 +127,8 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstAttribute="trailing" secondItem="Jov-jJ-UGV" secondAttribute="trailing" constant="30" id="9Vy-lO-PfN"/>
-                                                <constraint firstItem="Jov-jJ-UGV" firstAttribute="leading" secondItem="T29-1d-kNZ" secondAttribute="leading" constant="30" id="Dr4-IM-beh"/>
+                                                <constraint firstAttribute="trailing" secondItem="Jov-jJ-UGV" secondAttribute="trailing" constant="20" id="9Vy-lO-PfN"/>
+                                                <constraint firstItem="Jov-jJ-UGV" firstAttribute="leading" secondItem="T29-1d-kNZ" secondAttribute="leading" constant="20" id="Dr4-IM-beh"/>
                                                 <constraint firstAttribute="bottom" secondItem="Jov-jJ-UGV" secondAttribute="bottom" constant="5" id="Lat-eN-WBf"/>
                                                 <constraint firstItem="Jov-jJ-UGV" firstAttribute="top" secondItem="T29-1d-kNZ" secondAttribute="top" id="sVl-BC-uqz"/>
                                             </constraints>
@@ -167,8 +167,8 @@
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="aJ7-I9-1UK" firstAttribute="top" secondItem="HOn-CW-obX" secondAttribute="top" id="NpM-QA-n23"/>
-                                                <constraint firstItem="aJ7-I9-1UK" firstAttribute="leading" secondItem="HOn-CW-obX" secondAttribute="leading" constant="30" id="WND-dO-bju"/>
-                                                <constraint firstAttribute="trailing" secondItem="aJ7-I9-1UK" secondAttribute="trailing" constant="30" id="aMz-Sy-adC"/>
+                                                <constraint firstItem="aJ7-I9-1UK" firstAttribute="leading" secondItem="HOn-CW-obX" secondAttribute="leading" constant="20" id="WND-dO-bju"/>
+                                                <constraint firstAttribute="trailing" secondItem="aJ7-I9-1UK" secondAttribute="trailing" constant="20" id="aMz-Sy-adC"/>
                                                 <constraint firstAttribute="bottom" secondItem="aJ7-I9-1UK" secondAttribute="bottom" id="cQn-aI-Oth"/>
                                             </constraints>
                                         </view>

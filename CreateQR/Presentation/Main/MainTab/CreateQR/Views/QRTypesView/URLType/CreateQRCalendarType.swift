@@ -44,6 +44,9 @@ final class CreateQRCalendarType: CreateQRTypeView, QRActionHandling {
         configureQRActionButtons(primaryTitle: NSLocalizedString("Generate", comment: ""))
         configureSaveIndicator()
         previewContainer.isHidden = true
+        generateButton.setTitle(NSLocalizedString("Generate", comment: ""), for: .normal)
+        generateButton.applyDSStyle(.filled)
+        [startPicker, endPicker].forEach { $0.contentHorizontalAlignment = .leading }
 
         generateButton.addTarget(self, action: #selector(generateTapped), for: .touchUpInside)
         saveButton.addTarget(self, action: #selector(saveTapped), for: .touchUpInside)

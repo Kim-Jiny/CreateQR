@@ -19,8 +19,17 @@ final class QRFolderListViewController: UIViewController {
         case uncategorized
     }
 
-    private let tableView = UITableView(frame: .zero, style: .insetGrouped)
-    private let cellID = "FolderCell"
+    private lazy var collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumInteritemSpacing = DS.Spacing.m
+        layout.minimumLineSpacing = DS.Spacing.m
+        layout.sectionInset = UIEdgeInsets(top: DS.Spacing.s, left: DS.Spacing.xl - 4, bottom: DS.Spacing.xxl, right: DS.Spacing.xl - 4)
+        let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        cv.backgroundColor = .clear
+        cv.alwaysBounceVertical = true
+        return cv
+    }()
+    private let cellID = "FolderCardCell"
 
     private var rows: [Row] {
         let folders = viewModel?.folders.value ?? []
@@ -30,13 +39,12 @@ final class QRFolderListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = NSLocalizedString("My QR", comment: "My QR")
-        view.backgroundColor = .speedMain3
-        setupTableView()
-        setupAddButton()
+        view.backgroundColor = DS.Color.background
+        setupHeaderAndTable()
 
         if let viewModel {
-            viewModel.myQRItems.observe(on: self) { [weak self] _ in self?.tableView.reloadData() }
-            viewModel.folders.observe(on: self) { [weak self] _ in self?.tableView.reloadData() }
+            viewModel.myQRItems.observe(on: self) { [weak self] _ in self?.collectionView.reloadData() }
+            viewModel.folders.observe(on: self) { [weak self] _ in self?.collectionView.reloadData() }
         }
     }
 
@@ -44,24 +52,26 @@ final class QRFolderListViewController: UIViewController {
         super.viewWillAppear(animated)
         viewModel?.loadFolders()
         viewModel?.fetchMyQRList()
-        tableView.reloadData()
+        collectionView.reloadData()
     }
 
-    private func setupTableView() {
-        tableView.dataSource = self
-        tableView.delegate = self
-        tableView.backgroundColor = .clear
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: cellID)
-        view.addSubview(tableView)
-        tableView.snp.makeConstraints { $0.edges.equalTo(view.safeAreaLayoutGuide) }
-    }
+    private func setupHeaderAndTable() {
+        let header = DSTitleHeaderView(title: NSLocalizedString("My QR", comment: "My QR"), actionSymbol: "folder.badge.plus")
+        header.actionButton.addTarget(self, action: #selector(addFolderTapped), for: .touchUpInside)
+        view.addSubview(header)
+        header.snp.makeConstraints {
+            $0.top.equalTo(view.safeAreaLayoutGuide)
+            $0.leading.trailing.equalToSuperview()
+        }
 
-    private func setupAddButton() {
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .add,
-            target: self,
-            action: #selector(addFolderTapped)
-        )
+        collectionView.dataSource = self
+        collectionView.delegate = self
+        collectionView.register(FolderCardCell.self, forCellWithReuseIdentifier: cellID)
+        view.addSubview(collectionView)
+        collectionView.snp.makeConstraints {
+            $0.top.equalTo(header.snp.bottom)
+            $0.leading.trailing.bottom.equalToSuperview()
+        }
     }
 
     @objc private func addFolderTapped() {
@@ -104,39 +114,32 @@ final class QRFolderListViewController: UIViewController {
     }
 }
 
-extension QRFolderListViewController: UITableViewDataSource, UITableViewDelegate {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        rows.count
-    }
+extension QRFolderListViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { rows.count }
 
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: cellID, for: indexPath)
-        let row = rows[indexPath.row]
-        var config = cell.defaultContentConfiguration()
-
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: cellID, for: indexPath) as! FolderCardCell
+        let row = rows[indexPath.item]
         switch row {
         case .pinned:
-            config.text = NSLocalizedString("Pinned", comment: "Pinned")
-            config.image = UIImage(systemName: "pin.fill")
+            cell.configure(symbol: "pin.fill", tint: UIColor(hex: "F59E0B") ?? .systemOrange, title: NSLocalizedString("Pinned", comment: "Pinned"), count: count(for: row))
         case .folder(let name):
-            config.text = name
-            config.image = UIImage(systemName: "folder.fill")
+            cell.configure(symbol: "folder.fill", tint: DS.Color.brand, title: name, count: count(for: row))
         case .uncategorized:
-            config.text = NSLocalizedString("Uncategorized", comment: "Uncategorized")
-            config.image = UIImage(systemName: "tray")
+            cell.configure(symbol: "tray.fill", tint: UIColor(hex: "64748B") ?? .systemGray, title: NSLocalizedString("Uncategorized", comment: "Uncategorized"), count: count(for: row))
         }
-        config.secondaryText = "\(count(for: row))"
-        config.prefersSideBySideTextAndSecondaryText = true
-        config.imageProperties.tintColor = .speedMain0
-        cell.contentConfiguration = config
-        cell.accessoryType = .disclosureIndicator
-        cell.backgroundColor = .speedMain4
         return cell
     }
 
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        switch rows[indexPath.row] {
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let inset = (collectionViewLayout as? UICollectionViewFlowLayout)?.sectionInset ?? .zero
+        let width = floor((collectionView.bounds.width - inset.left - inset.right - DS.Spacing.m) / 2)
+        return CGSize(width: width, height: 124)
+    }
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        DS.Haptic.tap()
+        switch rows[indexPath.item] {
         case .pinned:
             pushContents(filter: .pinned, title: NSLocalizedString("Pinned", comment: "Pinned"))
         case .folder(let name):
@@ -146,24 +149,20 @@ extension QRFolderListViewController: UITableViewDataSource, UITableViewDelegate
         }
     }
 
-    // Rename / delete only for user folders.
-    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        guard case let .folder(name) = rows[indexPath.row] else { return nil }
-
-        let rename = UIContextualAction(style: .normal, title: NSLocalizedString("Rename", comment: "Rename")) { [weak self] _, _, done in
-            self?.promptFolderName(title: NSLocalizedString("Rename Folder", comment: "Rename Folder"), initial: name) { newName in
-                self?.viewModel?.renameFolder(name, to: newName)
+    // 길게 눌러 이름 변경 / 삭제 (사용자 폴더만)
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+        guard case let .folder(name) = rows[indexPath.item] else { return nil }
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
+            let rename = UIAction(title: NSLocalizedString("Rename", comment: "Rename"), image: UIImage(systemName: "pencil")) { _ in
+                self?.promptFolderName(title: NSLocalizedString("Rename Folder", comment: "Rename Folder"), initial: name) { newName in
+                    self?.viewModel?.renameFolder(name, to: newName)
+                }
             }
-            done(true)
+            let delete = UIAction(title: NSLocalizedString("Delete", comment: "Delete"), image: UIImage(systemName: "trash"), attributes: .destructive) { _ in
+                self?.confirmDeleteFolder(name)
+            }
+            return UIMenu(children: [rename, delete])
         }
-        rename.backgroundColor = .speedMain0
-
-        let delete = UIContextualAction(style: .destructive, title: NSLocalizedString("Delete", comment: "Delete")) { [weak self] _, _, done in
-            self?.confirmDeleteFolder(name)
-            done(true)
-        }
-
-        return UISwipeActionsConfiguration(actions: [delete, rename])
     }
 
     private func confirmDeleteFolder(_ name: String) {
@@ -177,5 +176,63 @@ extension QRFolderListViewController: UITableViewDataSource, UITableViewDelegate
             self?.viewModel?.deleteFolder(name)
         })
         present(alert, animated: true)
+    }
+}
+
+private final class FolderCardCell: UICollectionViewCell {
+    private let badge = UIView()
+    private let icon = UIImageView()
+    private let titleLabel = UILabel()
+    private let countLabel = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        contentView.backgroundColor = DS.Color.surface
+        contentView.layer.cornerRadius = DS.Radius.l
+        contentView.layer.cornerCurve = .continuous
+
+        badge.layer.cornerRadius = 14
+        badge.layer.cornerCurve = .continuous
+        icon.tintColor = .white
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
+        titleLabel.font = DS.Font.rounded(.headline, weight: .semibold)
+        titleLabel.textColor = DS.Color.textPrimary
+        countLabel.font = DS.Font.rounded(.subheadline)
+        countLabel.textColor = DS.Color.textSecondary
+
+        contentView.addSubview(badge)
+        badge.addSubview(icon)
+        contentView.addSubview(titleLabel)
+        contentView.addSubview(countLabel)
+        badge.snp.makeConstraints {
+            $0.top.leading.equalToSuperview().offset(DS.Spacing.l)
+            $0.width.height.equalTo(40)
+        }
+        icon.snp.makeConstraints { $0.center.equalToSuperview() }
+        countLabel.snp.makeConstraints {
+            $0.leading.trailing.equalToSuperview().inset(DS.Spacing.l)
+            $0.bottom.equalToSuperview().inset(DS.Spacing.l)
+        }
+        titleLabel.snp.makeConstraints {
+            $0.leading.trailing.equalToSuperview().inset(DS.Spacing.l)
+            $0.bottom.equalTo(countLabel.snp.top).offset(-2)
+        }
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func configure(symbol: String, tint: UIColor, title: String, count: Int) {
+        badge.backgroundColor = tint
+        icon.image = UIImage(systemName: symbol)
+        titleLabel.text = title
+        countLabel.text = "\(count)"
+    }
+
+    override var isHighlighted: Bool {
+        didSet {
+            UIView.animate(withDuration: 0.15) {
+                self.transform = self.isHighlighted ? CGAffineTransform(scaleX: 0.96, y: 0.96) : .identity
+            }
+        }
     }
 }

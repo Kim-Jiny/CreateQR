@@ -23,18 +23,26 @@ class QRTypeCollectionViewCell: UICollectionViewCell {
         self.viewModel = viewModel
         self.typeImg.image = viewModel.titleImage
         self.typeLB.text = viewModel.title
-        self.layer.cornerRadius = 20
-        self.backgroundColor = .speedMain3
+        typeLB.font = DS.Font.rounded(.footnote, weight: .semibold)
+        typeLB.adjustsFontSizeToFitWidth = true
+        typeLB.minimumScaleFactor = 0.8
+        layer.cornerRadius = DS.Radius.l
+        layer.cornerCurve = .continuous
+        setSelectedAppearance(isSelected)
     }
 
+    override var isSelected: Bool {
+        didSet { setSelectedAppearance(isSelected) }
+    }
+
+    /// 선택: 브랜드색 채움 + 흰 아이콘/글자, 미선택: 카드색 + 브랜드 아이콘
     func setSelectedAppearance(_ selected: Bool) {
-        if selected {
-            self.layer.borderWidth = 2.0
-            self.layer.borderColor = UIColor.speedMain2.cgColor
-        } else {
-            self.layer.borderWidth = 0.0
-            self.layer.borderColor = nil
+        UIView.animate(withDuration: 0.18) {
+            self.backgroundColor = selected ? DS.Color.brand : DS.Color.surface
+            self.typeImg.tintColor = selected ? DS.Color.onBrand : DS.Color.brand
+            self.typeLB.textColor = selected ? DS.Color.onBrand : DS.Color.textSecondary
         }
+        if selected { DS.Haptic.select() }
     }
 
     override func preferredLayoutAttributesFitting(_ layoutAttributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {

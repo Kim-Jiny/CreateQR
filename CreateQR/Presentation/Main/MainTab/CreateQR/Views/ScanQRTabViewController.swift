@@ -39,9 +39,10 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
         let btn = UIButton(type: .system)
         var config = UIButton.Configuration.filled()
         config.image = UIImage(systemName: "clock.arrow.circlepath")
-        config.baseBackgroundColor = UIColor.black.withAlphaComponent(0.45)
+        config.baseBackgroundColor = UIColor.black.withAlphaComponent(0.5)
         config.baseForegroundColor = .white
         config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
         btn.configuration = config
         btn.addTarget(self, action: #selector(openScanHistory), for: .touchUpInside)
         btn.translatesAutoresizingMaskIntoConstraints = false
@@ -51,8 +52,10 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.view.backgroundColor = .systemBackground
+        self.view.backgroundColor = DS.Color.background
+        cameraView.backgroundColor = .black
         setupBindings()
+        setupScanOverlay()
         setupHistoryButton()
         // Do any additional setup after loading the view.
     }
@@ -65,6 +68,31 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
             $0.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(12)
             $0.trailing.equalTo(view.safeAreaLayoutGuide.snp.trailing).inset(16)
             $0.width.height.equalTo(44)
+        }
+    }
+
+    /// 뷰파인더 프레임 + 안내 문구
+    private func setupScanOverlay() {
+        let frame = ScanFrameView()
+        let hint = UILabel()
+        hint.text = NSLocalizedString("Align the QR code within the frame", comment: "")
+        hint.font = DS.Font.rounded(.callout, weight: .semibold)
+        hint.textColor = .white
+        hint.textAlignment = .center
+        hint.numberOfLines = 2
+        hint.layer.shadowColor = UIColor.black.cgColor
+        hint.layer.shadowOpacity = 0.5
+        hint.layer.shadowRadius = 4
+        hint.layer.shadowOffset = .zero
+        cameraView.addSubview(frame)
+        cameraView.addSubview(hint)
+        frame.snp.makeConstraints {
+            $0.center.equalToSuperview()
+            $0.width.height.equalTo(240)
+        }
+        hint.snp.makeConstraints {
+            $0.top.equalTo(frame.snp.bottom).offset(DS.Spacing.xl)
+            $0.leading.trailing.equalToSuperview().inset(DS.Spacing.xl)
         }
     }
 
@@ -88,13 +116,18 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
     }
     
     private func setupView() {
-        bottomView.backgroundColor = .speedMain3
-        bottomView.roundTopCorners(cornerRadius: 30)
-        
+        // 카메라 화면이 탭바까지 이어지도록 하단 패널은 투명하게, 버튼은 반투명 캡슐로
+        bottomView.backgroundColor = .clear
+
         photoBtn.setTitle(NSLocalizedString("Scan from Gallery", comment: ""), for: .normal)
-        photoBtn.layer.cornerRadius = 10
-        photoBtn.layer.borderWidth = 2.0
-        photoBtn.layer.borderColor = UIColor.speedMain2.cgColor
+        photoBtn.setImage(UIImage(systemName: "photo.on.rectangle"), for: .normal)
+        photoBtn.applyDSStyle(.filled)
+        var cfg = photoBtn.configuration ?? UIButton.Configuration.filled()
+        cfg.baseBackgroundColor = UIColor.white.withAlphaComponent(0.18)
+        cfg.baseForegroundColor = .white
+        cfg.cornerStyle = .capsule
+        cfg.imagePadding = 8
+        photoBtn.configuration = cfg
     }
     
     private func setupCameraView() {
@@ -261,27 +294,15 @@ class ScanQRTabViewController: UIViewController, StoryboardInstantiable, UIImage
             return
         }
 
-        //QR 스캔했을 때 저장, 사파리 오픈을 선택 할 수 있음.
-        let alert = UIAlertController(title: NSLocalizedString("View QR Content", comment:"View QR Content"), message: qrCode, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment:"OK"), style: .default, handler: { _ in
-            self.viewModel?.scannedResult.value = ""
-        }))
-
-        if let url = URL(string: qrCode), UIApplication.shared.canOpenURL(url) {
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Open in Safari", comment:"Open in Safari"), style: .default, handler: { _ in
-                self.viewModel?.scannedResult.value = ""
-                UIApplication.shared.open(url, options: [:], completionHandler: nil)
-            }))
-        }
-
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Save to app as QR code", comment:"Save to app as QR code"), style: .default, handler: { _ in
-            let qrImg = self.viewModel?.generateQR(from: qrCode, color: .black, backgroundColor: .white, logo: nil, logoStyle: .square)
+        // 일반 결과는 바텀 시트로 보여준다(복사/열기/저장/공유).
+        let sheet = ScanResultViewController(content: qrCode)
+        sheet.onSave = { [weak self] in
+            let qrImg = self?.viewModel?.generateQR(from: qrCode, color: .black, backgroundColor: .white, logo: nil, logoStyle: .square)
             let item = QRItem(title: qrCode, qrImageData: qrImg?.pngData(), qrType: .other, qrData: qrCode, qrColor: UIColor.black.toHex() ?? "000000FF", backColor: UIColor.white.toHex() ?? "FFFFFFFF", logo: nil, logoStyle: .square)
-            self.viewModel?.addMyQR(item)
-            self.viewModel?.scannedResult.value = ""
-        }))
-
-        present(alert, animated: true, completion: nil)
+            self?.viewModel?.addMyQR(item)
+        }
+        sheet.onClose = { [weak self] in self?.viewModel?.scannedResult.value = "" }
+        present(sheet, animated: true)
     }
 
     // MARK: - Instagram 처리
@@ -684,5 +705,53 @@ private extension UIImage {
         case .rightMirrored: return .rightMirrored
         @unknown default: return .up
         }
+    }
+}
+
+
+/// 모서리 브래킷 형태의 QR 뷰파인더 프레임
+private final class ScanFrameView: UIView {
+    private let shape = CAShapeLayer()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        backgroundColor = .clear
+        shape.strokeColor = UIColor.white.cgColor
+        shape.fillColor = UIColor.clear.cgColor
+        shape.lineWidth = 5
+        shape.lineCap = .round
+        shape.lineJoin = .round
+        layer.addSublayer(shape)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let r = bounds.insetBy(dx: 2.5, dy: 2.5)
+        let len: CGFloat = 36, rad: CGFloat = 22
+        let path = UIBezierPath()
+        // 좌상
+        path.move(to: CGPoint(x: r.minX, y: r.minY + len))
+        path.addLine(to: CGPoint(x: r.minX, y: r.minY + rad))
+        path.addQuadCurve(to: CGPoint(x: r.minX + rad, y: r.minY), controlPoint: CGPoint(x: r.minX, y: r.minY))
+        path.addLine(to: CGPoint(x: r.minX + len, y: r.minY))
+        // 우상
+        path.move(to: CGPoint(x: r.maxX - len, y: r.minY))
+        path.addLine(to: CGPoint(x: r.maxX - rad, y: r.minY))
+        path.addQuadCurve(to: CGPoint(x: r.maxX, y: r.minY + rad), controlPoint: CGPoint(x: r.maxX, y: r.minY))
+        path.addLine(to: CGPoint(x: r.maxX, y: r.minY + len))
+        // 우하
+        path.move(to: CGPoint(x: r.maxX, y: r.maxY - len))
+        path.addLine(to: CGPoint(x: r.maxX, y: r.maxY - rad))
+        path.addQuadCurve(to: CGPoint(x: r.maxX - rad, y: r.maxY), controlPoint: CGPoint(x: r.maxX, y: r.maxY))
+        path.addLine(to: CGPoint(x: r.maxX - len, y: r.maxY))
+        // 좌하
+        path.move(to: CGPoint(x: r.minX + len, y: r.maxY))
+        path.addLine(to: CGPoint(x: r.minX + rad, y: r.maxY))
+        path.addQuadCurve(to: CGPoint(x: r.minX, y: r.maxY - rad), controlPoint: CGPoint(x: r.minX, y: r.maxY))
+        path.addLine(to: CGPoint(x: r.minX, y: r.maxY - len))
+        shape.path = path.cgPath
     }
 }

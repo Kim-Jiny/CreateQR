@@ -11,7 +11,7 @@ final class ScanHistoryViewController: UIViewController {
 
     var viewModel: MainViewModel?
 
-    private let tableView = UITableView(frame: .zero, style: .plain)
+    private let tableView = UITableView(frame: .zero, style: .insetGrouped)
     private let cellID = "ScanHistoryCell"
 
     private let emptyLabel: UILabel = {
@@ -36,7 +36,7 @@ final class ScanHistoryViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = NSLocalizedString("Scan History", comment: "Scan History")
-        view.backgroundColor = .speedMain3
+        view.backgroundColor = DS.Color.background
         setupTableView()
         setupClearButton()
 
@@ -45,6 +45,7 @@ final class ScanHistoryViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        showDSNavigationBar(animated)
         viewModel?.loadScanHistory()
         reload()
     }
@@ -121,9 +122,10 @@ extension ScanHistoryViewController: UITableViewDataSource, UITableViewDelegate 
         config.text = record.content
         config.textProperties.numberOfLines = 1
         config.secondaryText = dateFormatter.string(from: Date(timeIntervalSince1970: record.scannedAt))
-        config.secondaryTextProperties.color = .secondaryLabel
+        config.textProperties.font = DS.Font.rounded(.callout, weight: .medium)
+        config.secondaryTextProperties.font = DS.Font.rounded(.caption1)
+        config.secondaryTextProperties.color = DS.Color.textSecondary
         cell.contentConfiguration = config
-        cell.backgroundColor = .clear
         return cell
     }
 

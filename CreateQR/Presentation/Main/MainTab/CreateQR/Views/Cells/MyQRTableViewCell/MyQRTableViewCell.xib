@@ -64,10 +64,10 @@
                 </subviews>
                 <color key="backgroundColor" name="SpeedMain3"/>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="LrJ-Rn-THI" secondAttribute="bottom" constant="2" id="H8Y-fy-LaX"/>
-                    <constraint firstItem="LrJ-Rn-THI" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="iJH-zZ-sff"/>
-                    <constraint firstItem="LrJ-Rn-THI" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="30" id="k8R-AW-Gnh"/>
-                    <constraint firstAttribute="trailing" secondItem="LrJ-Rn-THI" secondAttribute="trailing" id="tV4-d5-QF9"/>
+                    <constraint firstAttribute="bottom" secondItem="LrJ-Rn-THI" secondAttribute="bottom" constant="6" id="H8Y-fy-LaX"/>
+                    <constraint firstItem="LrJ-Rn-THI" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="6" id="iJH-zZ-sff"/>
+                    <constraint firstItem="LrJ-Rn-THI" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="k8R-AW-Gnh"/>
+                    <constraint firstAttribute="trailing" secondItem="LrJ-Rn-THI" secondAttribute="trailing" constant="20" id="tV4-d5-QF9"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>

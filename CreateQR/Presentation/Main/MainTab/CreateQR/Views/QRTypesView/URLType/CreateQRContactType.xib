@@ -96,9 +96,9 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstItem="2Fr-fA-WwL" firstAttribute="leading" secondItem="0aZ-Xu-QR7" secondAttribute="leading" constant="30" id="0uR-zu-mHM"/>
+                                                <constraint firstItem="2Fr-fA-WwL" firstAttribute="leading" secondItem="0aZ-Xu-QR7" secondAttribute="leading" constant="20" id="0uR-zu-mHM"/>
                                                 <constraint firstItem="2Fr-fA-WwL" firstAttribute="top" secondItem="0aZ-Xu-QR7" secondAttribute="top" id="1C1-Cv-vXH"/>
-                                                <constraint firstAttribute="trailing" secondItem="2Fr-fA-WwL" secondAttribute="trailing" constant="30" id="FCE-Rf-7zK"/>
+                                                <constraint firstAttribute="trailing" secondItem="2Fr-fA-WwL" secondAttribute="trailing" constant="20" id="FCE-Rf-7zK"/>
                                                 <constraint firstAttribute="bottom" secondItem="2Fr-fA-WwL" secondAttribute="bottom" constant="5" id="rth-i2-B32"/>
                                             </constraints>
                                         </view>
@@ -133,10 +133,10 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstItem="6wT-1J-BzE" firstAttribute="leading" secondItem="oYd-YX-YPh" secondAttribute="leading" constant="30" id="Eet-TH-NFy"/>
+                                                <constraint firstItem="6wT-1J-BzE" firstAttribute="leading" secondItem="oYd-YX-YPh" secondAttribute="leading" constant="20" id="Eet-TH-NFy"/>
                                                 <constraint firstItem="6wT-1J-BzE" firstAttribute="top" secondItem="oYd-YX-YPh" secondAttribute="top" id="POh-vW-WAT"/>
                                                 <constraint firstAttribute="bottom" secondItem="6wT-1J-BzE" secondAttribute="bottom" id="lCu-nk-Zhh"/>
-                                                <constraint firstAttribute="trailing" secondItem="6wT-1J-BzE" secondAttribute="trailing" constant="30" id="xpR-7e-8TW"/>
+                                                <constraint firstAttribute="trailing" secondItem="6wT-1J-BzE" secondAttribute="trailing" constant="20" id="xpR-7e-8TW"/>
                                             </constraints>
                                         </view>
                                     </subviews>
@@ -168,8 +168,8 @@
                                         <constraint firstItem="name-tf" firstAttribute="leading" secondItem="name-label" secondAttribute="leading" id="name-c2"/>
                                         <constraint firstItem="name-tf" firstAttribute="trailing" secondItem="name-label" secondAttribute="trailing" id="name-c3"/>
                                         <constraint firstAttribute="bottom" secondItem="name-tf" secondAttribute="bottom" constant="12" id="name-c4"/>
-                                        <constraint firstAttribute="trailing" secondItem="name-label" secondAttribute="trailing" constant="40" id="name-c5"/>
-                                        <constraint firstItem="name-label" firstAttribute="leading" secondItem="name-view" secondAttribute="leading" constant="40" id="name-c6"/>
+                                        <constraint firstAttribute="trailing" secondItem="name-label" secondAttribute="trailing" constant="20" id="name-c5"/>
+                                        <constraint firstItem="name-label" firstAttribute="leading" secondItem="name-view" secondAttribute="leading" constant="20" id="name-c6"/>
                                         <constraint firstItem="name-label" firstAttribute="top" secondItem="name-view" secondAttribute="top" constant="20" id="name-c7"/>
                                     </constraints>
                                 </view>
@@ -201,8 +201,8 @@
                                         <constraint firstItem="phone-label" firstAttribute="top" secondItem="phone-view" secondAttribute="top" constant="0" id="phone-c3"/>
                                         <constraint firstItem="phone-tf" firstAttribute="leading" secondItem="phone-label" secondAttribute="leading" id="phone-c4"/>
                                         <constraint firstItem="phone-tf" firstAttribute="top" secondItem="phone-label" secondAttribute="bottom" constant="6" id="phone-c5"/>
-                                        <constraint firstItem="phone-label" firstAttribute="leading" secondItem="phone-view" secondAttribute="leading" constant="40" id="phone-c6"/>
-                                        <constraint firstAttribute="trailing" secondItem="phone-label" secondAttribute="trailing" constant="40" id="phone-c7"/>
+                                        <constraint firstItem="phone-label" firstAttribute="leading" secondItem="phone-view" secondAttribute="leading" constant="20" id="phone-c6"/>
+                                        <constraint firstAttribute="trailing" secondItem="phone-label" secondAttribute="trailing" constant="20" id="phone-c7"/>
                                     </constraints>
                                 </view>
                                 <!-- Email Field -->
@@ -233,8 +233,8 @@
                                         <constraint firstItem="email-label" firstAttribute="top" secondItem="email-view" secondAttribute="top" constant="0" id="email-c3"/>
                                         <constraint firstItem="email-tf" firstAttribute="leading" secondItem="email-label" secondAttribute="leading" id="email-c4"/>
                                         <constraint firstItem="email-tf" firstAttribute="top" secondItem="email-label" secondAttribute="bottom" constant="6" id="email-c5"/>
-                                        <constraint firstItem="email-label" firstAttribute="leading" secondItem="email-view" secondAttribute="leading" constant="40" id="email-c6"/>
-                                        <constraint firstAttribute="trailing" secondItem="email-label" secondAttribute="trailing" constant="40" id="email-c7"/>
+                                        <constraint firstItem="email-label" firstAttribute="leading" secondItem="email-view" secondAttribute="leading" constant="20" id="email-c6"/>
+                                        <constraint firstAttribute="trailing" secondItem="email-label" secondAttribute="trailing" constant="20" id="email-c7"/>
                                     </constraints>
                                 </view>
                                 <!-- Company Field -->
@@ -265,8 +265,8 @@
                                         <constraint firstItem="company-label" firstAttribute="top" secondItem="company-view" secondAttribute="top" constant="0" id="company-c3"/>
                                         <constraint firstItem="company-tf" firstAttribute="leading" secondItem="company-label" secondAttribute="leading" id="company-c4"/>
                                         <constraint firstItem="company-tf" firstAttribute="top" secondItem="company-label" secondAttribute="bottom" constant="6" id="company-c5"/>
-                                        <constraint firstItem="company-label" firstAttribute="leading" secondItem="company-view" secondAttribute="leading" constant="40" id="company-c6"/>
-                                        <constraint firstAttribute="trailing" secondItem="company-label" secondAttribute="trailing" constant="40" id="company-c7"/>
+                                        <constraint firstItem="company-label" firstAttribute="leading" secondItem="company-view" secondAttribute="leading" constant="20" id="company-c6"/>
+                                        <constraint firstAttribute="trailing" secondItem="company-label" secondAttribute="trailing" constant="20" id="company-c7"/>
                                     </constraints>
                                 </view>
                                 <!-- SNS Field -->
@@ -297,8 +297,8 @@
                                         <constraint firstItem="sns-label" firstAttribute="top" secondItem="sns-view" secondAttribute="top" constant="0" id="sns-c3"/>
                                         <constraint firstItem="sns-tf" firstAttribute="leading" secondItem="sns-label" secondAttribute="leading" id="sns-c4"/>
                                         <constraint firstItem="sns-tf" firstAttribute="top" secondItem="sns-label" secondAttribute="bottom" constant="6" id="sns-c5"/>
-                                        <constraint firstItem="sns-label" firstAttribute="leading" secondItem="sns-view" secondAttribute="leading" constant="40" id="sns-c6"/>
-                                        <constraint firstAttribute="trailing" secondItem="sns-label" secondAttribute="trailing" constant="40" id="sns-c7"/>
+                                        <constraint firstItem="sns-label" firstAttribute="leading" secondItem="sns-view" secondAttribute="leading" constant="20" id="sns-c6"/>
+                                        <constraint firstAttribute="trailing" secondItem="sns-label" secondAttribute="trailing" constant="20" id="sns-c7"/>
                                     </constraints>
                                 </view>
                                 <!-- Generate Button -->
@@ -320,9 +320,9 @@
                                     </subviews>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
-                                        <constraint firstItem="Bus-Ue-Oo8" firstAttribute="leading" secondItem="yIK-hK-c5e" secondAttribute="leading" constant="40" id="7fz-Cn-ROs"/>
+                                        <constraint firstItem="Bus-Ue-Oo8" firstAttribute="leading" secondItem="yIK-hK-c5e" secondAttribute="leading" constant="20" id="7fz-Cn-ROs"/>
                                         <constraint firstItem="Bus-Ue-Oo8" firstAttribute="top" secondItem="yIK-hK-c5e" secondAttribute="top" constant="24" id="d1E-91-PAU"/>
-                                        <constraint firstAttribute="trailing" secondItem="Bus-Ue-Oo8" secondAttribute="trailing" constant="40" id="lbT-Sv-55I"/>
+                                        <constraint firstAttribute="trailing" secondItem="Bus-Ue-Oo8" secondAttribute="trailing" constant="20" id="lbT-Sv-55I"/>
                                         <constraint firstAttribute="bottom" secondItem="Bus-Ue-Oo8" secondAttribute="bottom" constant="40" id="wqh-ii-dJr"/>
                                     </constraints>
                                 </view>

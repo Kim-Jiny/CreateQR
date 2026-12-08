@@ -52,13 +52,18 @@ class MypageTabViewController: UIViewController, StoryboardInstantiable {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        showDSNavigationBar(animated)
         viewModel?.fetchMyQRList()
         title = filterTitle
     }
     
     private func setupView() {
         // 배경 색상 설정
-        view.backgroundColor = .speedMain3
+        view.backgroundColor = DS.Color.background
+        myQRTableView.backgroundColor = .clear
+        myQRTableView.separatorStyle = .none
+        emptyLB.font = DS.Font.rounded(.callout, weight: .medium)
+        emptyLB.textColor = DS.Color.textSecondary
         emptyLB.text = NSLocalizedString("There are no saved QR's.\nPlease generate or scan a QR.", comment: "")
     }
     
@@ -155,21 +160,11 @@ class MypageTabViewController: UIViewController, StoryboardInstantiable {
     
     // 저장 완료 알림 표시 메서드
     private func showSaveAlert() {
-        let alert = UIAlertController(title: NSLocalizedString("Download Complete", comment:"Download Complete"),
-                                      message: NSLocalizedString("The QR image has been saved to the gallery.", comment:"The QR image has been saved to the gallery."),
-                                      preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment:"OK"), style: .default))
-        present(alert, animated: true)
+        showDSToast(NSLocalizedString("The QR image has been saved to the gallery.", comment: ""))
     }
 
     private func showSaveFailureAlert() {
-        let alert = UIAlertController(
-            title: NSLocalizedString("Save Failed", comment: "Save Failed"),
-            message: NSLocalizedString("The QR image could not be saved. Please try again.", comment: "The QR image could not be saved. Please try again."),
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: "OK"), style: .default))
-        present(alert, animated: true)
+        showDSToast(NSLocalizedString("The QR image could not be saved. Please try again.", comment: ""), symbol: "exclamationmark.triangle.fill", failure: true)
     }
     
     // 사진 접근 권한 요청 알림 표시 메서드
@@ -276,13 +271,13 @@ extension MypageTabViewController: UITableViewDelegate, UITableViewDataSource {
             self?.viewModel?.togglePinned(item)
             completion(true)
         }
-        pinAction.backgroundColor = item.isPinned ? .systemGray : .systemOrange
+        pinAction.backgroundColor = item.isPinned ? .systemGray : DS.Color.warning
 
         let moveAction = UIContextualAction(style: .normal, title: NSLocalizedString("Move", comment: "Move to folder")) { [weak self] _, _, completion in
             self?.presentMoveToFolder(for: item)
             completion(true)
         }
-        moveAction.backgroundColor = .speedMain0
+        moveAction.backgroundColor = DS.Color.brand
 
         let configuration = UISwipeActionsConfiguration(actions: [pinAction, moveAction])
         configuration.performsFirstActionWithFullSwipe = false
@@ -395,7 +390,19 @@ extension MypageTabViewController: QRDetailDelegate {
             return
         }
         
-        let activityViewController = UIActivityViewController(activityItems: [qrImage], applicationActivities: nil)
+        // 카드 이미지로 공유(종류/내용/앱 이름 포함)
+        var shareItem: Any = qrImage
+        if let item = (view.subviews.first { $0 is QRDetailView } as? QRDetailView)?.data {
+            let typeItem = viewModel?.typeItems.value.first { $0.qrType == item.qrType }
+            shareItem = QRShareCardRenderer.render(
+                qrImage: qrImage,
+                typeName: item.qrType == .other ? NSLocalizedString("Text", comment: "") : (typeItem?.title ?? "QR"),
+                typeIcon: typeItem?.titleImage,
+                tint: item.qrType.dsTint,
+                content: item.qrData
+            )
+        }
+        let activityViewController = UIActivityViewController(activityItems: [shareItem], applicationActivities: nil)
         
         // iPad에서의 팝오버 설정 (iPad에서는 이 설정이 없으면 앱이 충돌할 수 있음)
         if let popoverController = activityViewController.popoverPresentationController {
@@ -433,18 +440,9 @@ extension MypageTabViewController: QRDetailDelegate {
     }
     
     func qrDataAlert(_ qrCode: String) {
-        // 알림 또는 화면에 표시할 수도 있습니다.
-        let alert = UIAlertController(title: NSLocalizedString("View QR Content", comment:"View QR Content"), message: qrCode, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment:"OK"), style: .default, handler: { _ in
-            self.viewModel?.scannedResult.value = ""
-        }))
-        
-        if let url = URL(string: qrCode), UIApplication.shared.canOpenURL(url) {
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Open in Safari", comment:"Open in Safari"), style: .default, handler: { _ in
-                self.viewModel?.scannedResult.value = ""
-                UIApplication.shared.open(url, options: [:], completionHandler: nil)
-            }))
-        }
-        present(alert, animated: true, completion: nil)
+        let sheet = ScanResultViewController(content: qrCode)
+        sheet.showsSave = false
+        sheet.onClose = { [weak self] in self?.viewModel?.scannedResult.value = "" }
+        present(sheet, animated: true)
     }
 }
