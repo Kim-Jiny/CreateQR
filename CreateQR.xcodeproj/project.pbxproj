@@ -7,12 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		30E4AE9A2D00000000A00044 /* QRStyleEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */; };
-		30E4AE9A2D00000000A00042 /* ScanResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */; };
-		30E4AE9A2D00000000A00032 /* QRShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */; };
-		30E4AE9A2D00000000A00022 /* GradientSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */; };
-		30E4AE9A2D00000000A00012 /* CreateQRHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00011 /* CreateQRHomeViewController.swift */; };
-		30E4AE9A2D00000000A00002 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00001 /* DesignSystem.swift */; };
 		300211282DF947E60013A023 /* CreateQRWifiType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300211262DF947E60013A023 /* CreateQRWifiType.swift */; };
 		300211292DF947E60013A023 /* CreateQRWifiType.xib in Resources */ = {isa = PBXBuildFile; fileRef = 300211272DF947E60013A023 /* CreateQRWifiType.xib */; };
 		300211322DFA01000013A023 /* CreateQRContactType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3002112C2DFA01000013A023 /* CreateQRContactType.swift */; };
@@ -42,11 +36,6 @@
 		303398CF2CDDE76800977E8A /* QRTypeCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303398CD2CDDE76800977E8A /* QRTypeCollectionViewCell.swift */; };
 		303398D02CDDE76800977E8A /* QRTypeCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 303398CE2CDDE76800977E8A /* QRTypeCollectionViewCell.xib */; };
 		303398D52CDDF98D00977E8A /* CreateQRURLType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303398D42CDDF98D00977E8A /* CreateQRURLType.swift */; };
-		30FACE0000000000000000B2 /* CreateQREmailType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B1 /* CreateQREmailType.swift */; };
-		30FACE0000000000000000C2 /* CreateQRPhoneType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000C1 /* CreateQRPhoneType.swift */; };
-		30FACE0000000000000000D2 /* CreateQRSMSType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000D1 /* CreateQRSMSType.swift */; };
-		30FACE0000000000000000A6 /* CreateQRGeoType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A5 /* CreateQRGeoType.swift */; };
-		30FACE0000000000000000B6 /* CreateQRCalendarType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B5 /* CreateQRCalendarType.swift */; };
 		303398D82CDDFA1E00977E8A /* CreateQRTypeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303398D72CDDFA1E00977E8A /* CreateQRTypeView.swift */; };
 		303398DB2CDDFA8000977E8A /* CreateQRURLType.xib in Resources */ = {isa = PBXBuildFile; fileRef = 303398DA2CDDFA8000977E8A /* CreateQRURLType.xib */; };
 		303398DD2CDDFD2A00977E8A /* UIView+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303398DC2CDDFD2A00977E8A /* UIView+Extensions.swift */; };
@@ -93,10 +82,6 @@
 		30BBAA3F2CB509A100A84090 /* BackButtonEmptyTitleNavigationBarBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BBAA3E2CB509A100A84090 /* BackButtonEmptyTitleNavigationBarBehavior.swift */; };
 		30BBAA412CB509D100A84090 /* BlackStyleNavigationBarBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BBAA402CB509D100A84090 /* BlackStyleNavigationBarBehavior.swift */; };
 		30BBAA492CB5140F00A84090 /* MypageTabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BBAA462CB5140F00A84090 /* MypageTabViewController.swift */; };
-		30FACE0000000000000000F2 /* QRFolderListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000F1 /* QRFolderListViewController.swift */; };
-		30FACE0000000000000000E2 /* FolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000E1 /* FolderStore.swift */; };
-		30FACE0000000000000000A4 /* ScanHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A3 /* ScanHistoryStore.swift */; };
-		30FACE0000000000000000B4 /* ScanHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B3 /* ScanHistoryViewController.swift */; };
 		30BBAA4F2CB5143F00A84090 /* CreateQRTabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BBAA4C2CB5143F00A84090 /* CreateQRTabViewController.swift */; };
 		30BBAA532CB517AA00A84090 /* StoryboardInstantiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BBAA522CB517AA00A84090 /* StoryboardInstantiable.swift */; };
 		30BBAA552CB517E400A84090 /* MainViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30BBAA542CB517E400A84090 /* MainViewController.storyboard */; };
@@ -117,7 +102,6 @@
 		30E4AE4C2CEAD42800B6C503 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 30E4AE4B2CEAD42800B6C503 /* GoogleMobileAds */; };
 		30E4AE4F2CEAD53E00B6C503 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE4E2CEAD53E00B6C503 /* Config.swift */; };
 		30E4AE512CEB1E4900B6C503 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 30E4AE502CEB1E4900B6C503 /* GoogleService-Info.plist */; };
-		30FACE0000000000000000A2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A1 /* PrivacyInfo.xcprivacy */; };
 		30E4AE542CEB1F2600B6C503 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 30E4AE532CEB1F2600B6C503 /* FirebaseAnalytics */; };
 		30E4AE562CEB1F2600B6C503 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 30E4AE552CEB1F2600B6C503 /* FirebaseCore */; };
 		30E4AE582CEB1F2600B6C503 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 30E4AE572CEB1F2600B6C503 /* FirebaseCrashlytics */; };
@@ -127,6 +111,22 @@
 		30E4AE662CEB2D6A00B6C503 /* AdmobManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE652CEB2D6A00B6C503 /* AdmobManager.swift */; };
 		30E4AE6F2CEB3F2B00B6C503 /* ColorPickerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE6E2CEB3F2B00B6C503 /* ColorPickerManager.swift */; };
 		30E4AE732CEC32AE00B6C503 /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE722CEC32AE00B6C503 /* UIColor+Extensions.swift */; };
+		30E4AE9A2D00000000A00002 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00001 /* DesignSystem.swift */; };
+		30E4AE9A2D00000000A00012 /* CreateQRHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00011 /* CreateQRHomeViewController.swift */; };
+		30E4AE9A2D00000000A00022 /* GradientSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */; };
+		30E4AE9A2D00000000A00032 /* QRShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */; };
+		30E4AE9A2D00000000A00042 /* ScanResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */; };
+		30E4AE9A2D00000000A00044 /* QRStyleEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */; };
+		30FACE0000000000000000A2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A1 /* PrivacyInfo.xcprivacy */; };
+		30FACE0000000000000000A4 /* ScanHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A3 /* ScanHistoryStore.swift */; };
+		30FACE0000000000000000A6 /* CreateQRGeoType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000A5 /* CreateQRGeoType.swift */; };
+		30FACE0000000000000000B2 /* CreateQREmailType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B1 /* CreateQREmailType.swift */; };
+		30FACE0000000000000000B4 /* ScanHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B3 /* ScanHistoryViewController.swift */; };
+		30FACE0000000000000000B6 /* CreateQRCalendarType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000B5 /* CreateQRCalendarType.swift */; };
+		30FACE0000000000000000C2 /* CreateQRPhoneType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000C1 /* CreateQRPhoneType.swift */; };
+		30FACE0000000000000000D2 /* CreateQRSMSType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000D1 /* CreateQRSMSType.swift */; };
+		30FACE0000000000000000E2 /* FolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000E1 /* FolderStore.swift */; };
+		30FACE0000000000000000F2 /* QRFolderListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FACE0000000000000000F1 /* QRFolderListViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,12 +147,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRStyleEditorViewController.swift; sourceTree = "<group>"; };
-		30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResultViewController.swift; sourceTree = "<group>"; };
-		30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRShareCardRenderer.swift; sourceTree = "<group>"; };
-		30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientSettingsViewController.swift; sourceTree = "<group>"; };
-		30E4AE9A2D00000000A00011 /* CreateQRHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRHomeViewController.swift; sourceTree = "<group>"; };
-		30E4AE9A2D00000000A00001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		300211262DF947E60013A023 /* CreateQRWifiType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRWifiType.swift; sourceTree = "<group>"; };
 		300211272DF947E60013A023 /* CreateQRWifiType.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CreateQRWifiType.xib; sourceTree = "<group>"; };
 		3002112C2DFA01000013A023 /* CreateQRContactType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRContactType.swift; sourceTree = "<group>"; };
@@ -182,11 +176,6 @@
 		303398CD2CDDE76800977E8A /* QRTypeCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRTypeCollectionViewCell.swift; sourceTree = "<group>"; };
 		303398CE2CDDE76800977E8A /* QRTypeCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = QRTypeCollectionViewCell.xib; sourceTree = "<group>"; };
 		303398D42CDDF98D00977E8A /* CreateQRURLType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRURLType.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000B1 /* CreateQREmailType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQREmailType.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000C1 /* CreateQRPhoneType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRPhoneType.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000D1 /* CreateQRSMSType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRSMSType.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000A5 /* CreateQRGeoType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRGeoType.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000B5 /* CreateQRCalendarType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRCalendarType.swift; sourceTree = "<group>"; };
 		303398D72CDDFA1E00977E8A /* CreateQRTypeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRTypeView.swift; sourceTree = "<group>"; };
 		303398DA2CDDFA8000977E8A /* CreateQRURLType.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CreateQRURLType.xib; sourceTree = "<group>"; };
 		303398DC2CDDFD2A00977E8A /* UIView+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extensions.swift"; sourceTree = "<group>"; };
@@ -237,10 +226,6 @@
 		30BBAA3E2CB509A100A84090 /* BackButtonEmptyTitleNavigationBarBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackButtonEmptyTitleNavigationBarBehavior.swift; sourceTree = "<group>"; };
 		30BBAA402CB509D100A84090 /* BlackStyleNavigationBarBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackStyleNavigationBarBehavior.swift; sourceTree = "<group>"; };
 		30BBAA462CB5140F00A84090 /* MypageTabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MypageTabViewController.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000F1 /* QRFolderListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRFolderListViewController.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000E1 /* FolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderStore.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000A3 /* ScanHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryStore.swift; sourceTree = "<group>"; };
-		30FACE0000000000000000B3 /* ScanHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryViewController.swift; sourceTree = "<group>"; };
 		30BBAA4C2CB5143F00A84090 /* CreateQRTabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRTabViewController.swift; sourceTree = "<group>"; };
 		30BBAA522CB517AA00A84090 /* StoryboardInstantiable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryboardInstantiable.swift; sourceTree = "<group>"; };
 		30BBAA542CB517E400A84090 /* MainViewController.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainViewController.storyboard; sourceTree = "<group>"; };
@@ -261,7 +246,6 @@
 		30C44DFC2CEE03FB004EEA79 /* CreateQR.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CreateQR.entitlements; sourceTree = "<group>"; };
 		30E4AE4E2CEAD53E00B6C503 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		30E4AE502CEB1E4900B6C503 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		30FACE0000000000000000A1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		30E4AE5B2CEB2B2400B6C503 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		30E4AE5C2CEB2B2400B6C503 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		30E4AE5D2CEB2B2500B6C503 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -272,6 +256,22 @@
 		30E4AE652CEB2D6A00B6C503 /* AdmobManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdmobManager.swift; sourceTree = "<group>"; };
 		30E4AE6E2CEB3F2B00B6C503 /* ColorPickerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerManager.swift; sourceTree = "<group>"; };
 		30E4AE722CEC32AE00B6C503 /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00011 /* CreateQRHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRHomeViewController.swift; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00021 /* GradientSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientSettingsViewController.swift; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00031 /* QRShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRShareCardRenderer.swift; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00041 /* ScanResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResultViewController.swift; sourceTree = "<group>"; };
+		30E4AE9A2D00000000A00043 /* QRStyleEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRStyleEditorViewController.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000A1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		30FACE0000000000000000A3 /* ScanHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryStore.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000A5 /* CreateQRGeoType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRGeoType.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000B1 /* CreateQREmailType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQREmailType.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000B3 /* ScanHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryViewController.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000B5 /* CreateQRCalendarType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRCalendarType.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000C1 /* CreateQRPhoneType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRPhoneType.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000D1 /* CreateQRSMSType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateQRSMSType.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000E1 /* FolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderStore.swift; sourceTree = "<group>"; };
+		30FACE0000000000000000F1 /* QRFolderListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRFolderListViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1249,6 +1249,7 @@
 				DEVELOPMENT_TEAM = HW9XJ9J5M2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CreateQR/Resources/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Permission is required to access QR images from the gallery.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera permission is required to scan QR images.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Permission is required to save QR images.";
@@ -1264,7 +1265,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jiny.swift.GenerateQR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1284,6 +1285,7 @@
 				DEVELOPMENT_TEAM = HW9XJ9J5M2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CreateQR/Resources/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Permission is required to access QR images from the gallery.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera permission is required to scan QR images.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Permission is required to save QR images.";
@@ -1299,7 +1301,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jiny.swift.GenerateQR;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
